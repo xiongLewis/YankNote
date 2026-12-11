@@ -37,7 +37,7 @@
         "arch": ["x64"]
       }
     ],
-    "icon": "./build/icon.ico"
+    "icon": "./src/main/assets/icon.png"
   },
   "portable": {
     "artifactName": "Yank-Note-CE-${os}-${arch}-${version}-portable.${ext}"

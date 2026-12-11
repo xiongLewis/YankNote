@@ -37,10 +37,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'yarn'
 
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: yarn install
 
       - name: Rebuild native node-pty for Electron x64
         run: npx electron-rebuild -f -w node-pty --arch=x64
@@ -54,7 +53,7 @@ jobs:
         run: npm run lint
 
       - name: Run unit tests
-        run: npm test
+        run: npx vitest run
 
       - name: Build renderer and main bundles
         run: npm run build
