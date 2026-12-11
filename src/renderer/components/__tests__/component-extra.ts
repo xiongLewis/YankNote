@@ -545,8 +545,9 @@ describe('component-extra branch coverage', () => {
     expect((wrapper.vm as any).versions).toEqual([])
 
     mocks.getPurchased.mockReturnValueOnce(false)
+    mocks.modalInput.mockResolvedValueOnce(null)
     await (wrapper.vm as any).markVersion({ value: 'x.md', label: 'x', title: 'x', encrypted: false, comment: '' })
-    expect(mocks.toastShow).toHaveBeenCalledWith('warning', 'premium.need-purchase:Mark')
+    expect(mocks.toastShow).not.toHaveBeenCalledWith('warning', 'premium.need-purchase:Mark')
   })
 
   test('Premium covers activation errors, remove-device cancel/error, tab watch reset, and confetti guard', async () => {

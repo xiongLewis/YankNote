@@ -10,6 +10,7 @@ export const getMainMenus = () => process.platform === 'darwin' ? Menu.buildFrom
     label: 'Application',
     submenu: [
       { type: 'normal', label: $t('app.preferences'), click: () => getAction('show-main-window-setting')() },
+      { type: 'normal', label: $t('community.new-window'), accelerator: 'CmdOrCtrl+Shift+N', click: () => getAction('new-window')?.() },
       { type: 'normal', label: $t('app.toggle-fullscreen'), accelerator: 'Ctrl+command+F', click: () => getAction('toggle-fullscreen')() },
       { type: 'separator' },
       { role: 'services', submenu: [] },
@@ -42,6 +43,11 @@ export const getTrayMenus = () => Menu.buildFromTemplate([
     label: $t('app.tray.open-main-window'),
     accelerator: getAccelerator('show-main-window'),
     click: () => getAction('show-main-window')()
+  },
+  {
+    type: 'normal',
+    label: $t('community.new-window'),
+    click: () => getAction('new-window')?.()
   },
   {
     type: 'normal',

@@ -2,8 +2,21 @@
   <XMask :mask-closeable="false" :style="{paddingTop: '7vh'}" :show="!!currentDoc" @close="hide">
     <div class="history-wrapper" v-if="currentDoc" @click.stop>
       <div class="history">
-        <div class="versions-wrapper" v-if="versions && versions.length">
-          <div v-if="listType === 'all'" class="clear" @click="clearVersions">{{$t('doc-history.clear')}}({{sizeText}})</div>
+        <div class="versions-wrapper" v-if="versions !== null">
+          <div class="ce-history-tools">
+            <input
+              v-model="searchKeyword"
+              class="ce-history-search"
+              type="text"
+              :placeholder="$t('community.history.search-placeholder')"
+              @keyup.enter="runSearch"
+            />
+            <div class="ce-history-btn-row">
+              <button class="btn small" @click="takeSnapshot">{{$t('community.history.create-snapshot')}}</button>
+              <button v-if="versions.length" class="btn small" @click="exportAllZip">{{$t('community.history.export-zip')}}</button>
+            </div>
+          </div>
+          <div v-if="listType === 'all' && versions.length" class="clear" @click="clearVersions">{{$t('doc-history.clear')}}({{sizeText}})</div>
           <group-tabs class="x-tabs" size="small" :tabs="getListTypes()" v-model="listType" />
           <div class="versions" v-if="xVersions && xVersions.length">
             <div
@@ -45,6 +58,7 @@
       <div class="doc-name">{{currentVersion?.label}} {{currentVersion?.title}} {{currentDoc.name}}</div>
 
       <div class="action">
+        <button v-if="currentVersion" class="btn tr" @click="exportCurrentVersion">{{$t('community.history.export-version')}}</button>
         <button class="btn tr" @click="hide">{{$t('close')}}</button>
         <button v-if="content" class="btn primary tr" @click="apply">{{$t('doc-history.apply-version')}}</button>
       </div>
@@ -60,7 +74,7 @@ import { DOC_HISTORY_MAX_CONTENT_LENGTH } from '@share/misc'
 import { removeAction, registerAction } from '@fe/core/action'
 import { registerHook, removeHook } from '@fe/core/hook'
 import { Alt } from '@fe/core/keybinding'
-import { commentHistoryVersion, deleteHistoryVersion, fetchHistoryContent, fetchHistoryList } from '@fe/support/api'
+import { commentHistoryVersion, createHistorySnapshot, deleteHistoryVersion, fetchHistoryContent, fetchHistoryList, getHistoryExportUrl, searchHistory } from '@fe/support/api'
 import { getDefaultOptions, getMonaco, setValue, whenEditorReady } from '@fe/services/editor'
 import { isEncrypted, isSameFile } from '@fe/services/document'
 import { inputPassword } from '@fe/services/base'
@@ -72,6 +86,7 @@ import { getLogger } from '@fe/utils'
 import type { Doc } from '@fe/types'
 import { decrypt } from '@fe/utils/crypto'
 import { getPurchased, showPremium } from '@fe/others/premium'
+import { hasCommunityCapability } from '@fe/others/community'
 import store from '@fe/support/store'
 import SvgIcon from '@fe/components/SvgIcon.vue'
 import XMask from './Mask.vue'
@@ -103,16 +118,21 @@ const content = ref('')
 const displayType = ref<'content' | 'diff'>('content')
 const listType = ref<'all' | 'marked'>('all')
 const refEditor = ref<HTMLElement | null>(null)
+const searchKeyword = ref('')
+const matchedVersionNames = ref<Set<string> | null>(null)
 
 const currentContent = toRef<AppState, 'currentContent'>(store.state, 'currentContent')
 const currentFile = toRef<AppState, 'currentFile'>(store.state, 'currentFile')
 
 const xVersions = computed(() => {
+  let list = versions.value || []
   if (listType.value === 'marked') {
-    return (versions.value || []).filter(x => x.comment)
+    list = list.filter(x => x.comment)
   }
-
-  return versions.value
+  if (matchedVersionNames.value) {
+    list = list.filter(x => matchedVersionNames.value!.has(x.value))
+  }
+  return list
 })
 
 const sizeText = computed(() => {
@@ -138,6 +158,52 @@ function hide () {
   currentDoc.value = null
   versions.value = null
   size.value = 0
+  searchKeyword.value = ''
+  matchedVersionNames.value = null
+}
+
+async function runSearch () {
+  const kw = searchKeyword.value.trim()
+  if (!kw || !currentDoc.value) {
+    matchedVersionNames.value = null
+    return
+  }
+  const hits = await searchHistory(currentDoc.value, kw)
+  matchedVersionNames.value = new Set(hits.map(h => h.name))
+}
+
+async function takeSnapshot () {
+  if (!currentDoc.value) return
+  const note = await useModal().input({
+    title: t('community.history.create-snapshot'),
+    hint: t('community.history.snapshot-placeholder'),
+  })
+  if (note === null) return
+  const contentToSave = currentFile.value && isSameFile(currentDoc.value, currentFile.value)
+    ? currentContent.value
+    : undefined
+  await createHistorySnapshot(currentDoc.value, contentToSave, note)
+  useToast().show('info', t('community.history.snapshot-created'))
+  await fetchVersions()
+}
+
+function triggerDownload (url: string) {
+  const link = document.createElement('a')
+  link.href = url
+  link.download = ''
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+}
+
+function exportCurrentVersion () {
+  if (!currentDoc.value || !currentVersion.value) return
+  triggerDownload(getHistoryExportUrl(currentDoc.value, currentVersion.value.value))
+}
+
+function exportAllZip () {
+  if (!currentDoc.value) return
+  triggerDownload(getHistoryExportUrl(currentDoc.value))
 }
 
 async function fetchVersions () {
@@ -181,7 +247,7 @@ async function changeVersionComment (version: Version, msg: string) {
 }
 
 async function markVersion (version: Version) {
-  if (!getPurchased()) {
+  if (!getPurchased() && !hasCommunityCapability('docHistoryEnhanced')) {
     useToast().show('warning', t('premium.need-purchase', 'Mark'))
     showPremium()
     return
@@ -338,6 +404,12 @@ async function updateEditor () {
 }
 
 watch(currentDoc, fetchVersions)
+
+watch(searchKeyword, (val) => {
+  if (!val.trim()) {
+    matchedVersionNames.value = null
+  }
+})
 
 watch(versions, async val => {
   if (!val) {
@@ -594,5 +666,31 @@ onUnmounted(() => {
   padding-top: 100px;
   position: absolute;
   left: 0;
+}
+
+.ce-history-tools {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 6px 8px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ce-history-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--g-color-75);
+  background: var(--g-color-90);
+  color: var(--g-color-5);
+  font-size: 12px;
+}
+
+.ce-history-btn-row {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
 }
 </style>

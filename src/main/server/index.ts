@@ -1,4 +1,5 @@
 import * as os from 'os'
+import { execFile } from 'child_process'
 import ip from 'ip'
 import * as fs from 'fs-extra'
 import uniq from 'lodash/uniq'
@@ -14,7 +15,7 @@ import bodyParser from 'koa-body'
 import * as mime from 'mime'
 import * as undici from 'undici'
 import { promisify } from 'util'
-import { STATIC_DIR, HOME_DIR, HELP_DIR, USER_PLUGIN_DIR, FLAG_DISABLE_SERVER, APP_NAME, USER_THEME_DIR, RESOURCES_DIR, BUILD_IN_STYLES, USER_EXTENSION_DIR, USER_DATA } from '../constant'
+import { STATIC_DIR, HOME_DIR, HELP_DIR, USER_PLUGIN_DIR, FLAG_DISABLE_SERVER, APP_NAME, USER_THEME_DIR, RESOURCES_DIR, BUILD_IN_STYLES, USER_EXTENSION_DIR, USER_DATA, DRAFTS_DIR } from '../constant'
 import * as file from './file'
 import * as search from './search'
 import run from './run'
@@ -27,6 +28,8 @@ import * as jwt from '../jwt'
 import { getAction } from '../action'
 import * as extension from '../extension'
 import * as mcpServer from './mcp'
+import * as configMigration from './config-migration'
+import * as communityAi from './community-ai'
 import type { FileReadResult } from '../../share/types'
 
 const isLocalhost = (address: string) => {
@@ -115,6 +118,7 @@ const checkPermission = (ctx: any, next: any) => {
       '/api/plantuml',
       '/api/settings/js',
       '/api/extensions',
+      '/api/community/preview-css',
     ],
     guest: [
       '/api/file',
@@ -253,6 +257,16 @@ const fileContent = async (ctx: any, next: any) => {
   } else if (ctx.path === '/api/history/comment') {
     const { repo, path, version, msg } = ctx.request.body
     ctx.body = result('ok', 'success', (await file.commentHistoryVersion(repo, path, version, msg)))
+  } else if (ctx.path === '/api/history/snapshot' && ctx.method === 'POST') {
+    const { repo, path, content, note } = ctx.request.body
+    ctx.body = result('ok', 'success', (await file.createHistorySnapshot(repo, path, content, note)))
+  } else if (ctx.path === '/api/history/search' && ctx.method === 'GET') {
+    ctx.body = result('ok', 'success', (await file.searchHistory(ctx.query.repo, ctx.query.path, ctx.query.keyword)))
+  } else if (ctx.path === '/api/history/export' && ctx.method === 'GET') {
+    const exported = await file.exportHistoryArchive(ctx.query.repo, ctx.query.path, ctx.query.version)
+    ctx.set('Content-Disposition', `attachment; filename="${encodeURIComponent(exported.filename)}"`)
+    ctx.type = exported.contentType
+    ctx.body = exported.buffer
   } else if (ctx.path === '/api/watch-file') {
     const { repo, path, options } = ctx.request.body
     ctx.body = await file.watchFile(repo, path, options)
@@ -812,7 +826,11 @@ const userExtension = async (ctx: any, next: any) => {
     }
   } else {
     const id = ctx.query.id
-    if (ctx.path.startsWith('/api/extensions/install')) {
+    if (ctx.path === '/api/extensions/install-local') {
+      checkIsAdmin(ctx)
+      const filePath = String(ctx.request.body?.filePath || '')
+      ctx.body = result('ok', 'success', await extension.installLocal(filePath))
+    } else if (ctx.path.startsWith('/api/extensions/install')) {
       ctx.body = result('ok', 'success', await extension.install(id, ctx.query.url))
     } else if (ctx.path.startsWith('/api/extensions/uninstall')) {
       ctx.body = result('ok', 'success', await extension.uninstall(id))
@@ -833,6 +851,201 @@ const premiumManage = async (ctx: any, next: any) => {
     const { method, payload } = ctx.request.body
     const data = await (premium as any)[method](payload)
     ctx.body = result('ok', 'success', data)
+  } else {
+    await next()
+  }
+}
+
+const communityRoutes = async (ctx: any, next: any) => {
+  if (ctx.path === '/api/community/preview-css' && ctx.method === 'GET') {
+    const fileParam = typeof ctx.query.file === 'string' ? ctx.query.file.trim() : ''
+    const dirParam = typeof ctx.query.dir === 'string' ? ctx.query.dir.trim() : ''
+    const configuredFile = String(config.get('preview.custom-css-file', '') || '').trim()
+    const configuredDir = String(config.get('preview.custom-theme-dir', '') || '').trim()
+
+    if (!fileParam || !fileParam.toLowerCase().endsWith('.css')) {
+      ctx.status = 400
+      ctx.body = result('error', 'Invalid CSS file path')
+      return
+    }
+
+    let targetPath: string | null = null
+    if (configuredFile && path.resolve(fileParam) === path.resolve(configuredFile)) {
+      targetPath = path.resolve(configuredFile)
+    } else if (configuredDir) {
+      const candidate = resolvePathWithin(configuredDir, path.isAbsolute(fileParam) ? path.relative(configuredDir, fileParam) : fileParam)
+      if (candidate) targetPath = candidate
+    } else if (dirParam && configuredDir && path.resolve(dirParam) === path.resolve(configuredDir)) {
+      const candidate = resolvePathWithin(configuredDir, fileParam)
+      if (candidate) targetPath = candidate
+    }
+
+    if (!targetPath) {
+      targetPath = resolvePathWithin(USER_THEME_DIR, fileParam)
+    }
+
+    if (!targetPath || !(await fs.pathExists(targetPath))) {
+      ctx.status = 404
+      ctx.type = 'text/css; charset=utf-8'
+      ctx.body = '/* Custom preview CSS not found */'
+      return
+    }
+
+    ctx.type = 'text/css; charset=utf-8'
+    noCache(ctx)
+    ctx.body = await fs.readFile(targetPath, 'utf-8')
+  } else if (ctx.path === '/api/community/migration/status' && ctx.method === 'GET') {
+    checkIsAdmin(ctx)
+    ctx.body = result('ok', 'success', configMigration.getMigrationStatus())
+  } else if (ctx.path === '/api/community/migration/backup' && ctx.method === 'POST') {
+    checkIsAdmin(ctx)
+    const reason = typeof ctx.request.body?.reason === 'string' ? ctx.request.body.reason : 'manual'
+    const filename = configMigration.backupConfigFile(undefined, undefined, reason)
+    ctx.body = result('ok', 'success', { filename })
+  } else if (ctx.path === '/api/community/migration/migrate' && ctx.method === 'POST') {
+    checkIsAdmin(ctx)
+    const res = await configMigration.migrateFromLegacy(ctx.request.body || {})
+    ctx.body = result('ok', 'success', res)
+  } else if (ctx.path === '/api/community/migration/restore' && ctx.method === 'POST') {
+    checkIsAdmin(ctx)
+    const filename = String(ctx.request.body?.filename || '')
+    const res = await configMigration.restoreConfigBackup(filename)
+    ctx.body = result('ok', 'success', res)
+  } else if (ctx.path === '/api/community/graphviz' && ctx.method === 'POST') {
+    const code = typeof ctx.request.body?.code === 'string' ? ctx.request.body.code : ''
+    if (!code.trim()) {
+      ctx.body = result('ok', 'success', { svg: '' })
+      return
+    }
+    const dotBin = process.env.GRAPHVIZ_DOT || 'dot'
+    const svg = await new Promise<string>((resolve, reject) => {
+      const child = execFile(dotBin, ['-Tsvg'], { timeout: 10000, maxBuffer: 5 * 1024 * 1024 }, (err, stdout, stderr) => {
+        if (err) {
+          const isNotFound = (err as NodeJS.ErrnoException).code === 'ENOENT'
+          reject(new Error(
+            isNotFound
+              ? 'Local Graphviz (dot) executable not found. Install Graphviz and add "dot" to PATH (or set GRAPHVIZ_DOT) for offline rendering.'
+              : (stderr || err.message || 'Graphviz rendering failed')
+          ))
+          return
+        }
+        resolve(stdout)
+      })
+      child.stdin?.end(code, 'utf-8')
+    })
+    ctx.body = result('ok', 'success', { svg })
+  } else if (ctx.path === '/api/community/drafts') {
+    checkIsAdmin(ctx)
+    const draftsDir = DRAFTS_DIR || path.join(USER_DATA, 'drafts')
+    await fs.ensureDir(draftsDir)
+    const safeKey = (raw: string) => raw.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 120)
+
+    if (ctx.method === 'GET') {
+      const files = await fs.readdir(draftsDir)
+      const drafts: any[] = []
+      for (const name of files) {
+        if (!name.endsWith('.json')) continue
+        try {
+          drafts.push(await fs.readJSON(path.join(draftsDir, name)))
+        } catch {}
+      }
+      ctx.body = result('ok', 'success', drafts)
+    } else if (ctx.method === 'POST') {
+      const { id, repo, path: docPath, name, content, updatedAt } = ctx.request.body || {}
+      if (!id || typeof content !== 'string') {
+        throw new Error('Invalid draft payload')
+      }
+      const filename = `${safeKey(String(id))}.json`
+      await fs.writeJSON(path.join(draftsDir, filename), {
+        id: String(id),
+        repo: String(repo || ''),
+        path: String(docPath || ''),
+        name: String(name || ''),
+        content,
+        updatedAt: updatedAt || Date.now(),
+      })
+      ctx.body = result('ok', 'success')
+    } else if (ctx.method === 'DELETE') {
+      const id = String(ctx.query.id || '')
+      if (id === '--all--') {
+        await fs.emptyDir(draftsDir)
+      } else if (id) {
+        await fs.remove(path.join(draftsDir, `${safeKey(id)}.json`))
+      }
+      ctx.body = result('ok', 'success')
+    }
+  } else if (ctx.path === '/api/community/window/new' && ctx.method === 'POST') {
+    checkIsAdmin(ctx)
+    const filePath = typeof ctx.request.body?.filePath === 'string' ? ctx.request.body.filePath : undefined
+    const createWinAction = getAction('new-window')
+    if (createWinAction) {
+      createWinAction(filePath)
+    }
+    ctx.body = result('ok', 'success')
+  } else if (ctx.path === '/api/community/ai/key-status' && ctx.method === 'GET') {
+    checkIsAdmin(ctx)
+    const provider = typeof ctx.query.provider === 'string' ? ctx.query.provider : undefined
+    ctx.body = result('ok', 'success', communityAi.getStoredKeyStatus(provider))
+  } else if (ctx.path === '/api/community/ai/key' && ctx.method === 'POST') {
+    checkIsAdmin(ctx)
+    const provider = String(ctx.request.body?.provider || config.get('ai.provider', 'openai-compatible'))
+    const apiKey = typeof ctx.request.body?.apiKey === 'string' ? ctx.request.body.apiKey : ''
+    ctx.body = result('ok', 'success', communityAi.saveStoredKey(provider, apiKey))
+  } else if (ctx.path === '/api/community/ai/test' && ctx.method === 'POST') {
+    checkIsAdmin(ctx)
+    const res = await communityAi.testAIConnection(ctx.request.body || {})
+    ctx.body = result('ok', 'success', res)
+  } else if (ctx.path === '/api/community/ai/chat' && ctx.method === 'POST') {
+    checkIsAdmin(ctx)
+    const body = ctx.request.body || {}
+    const messages = Array.isArray(body.messages) ? body.messages : []
+    if (!messages.length) {
+      throw new Error('Messages array is required')
+    }
+
+    ctx.respond = false
+    const res = ctx.res
+    res.writeHead(200, {
+      'Content-Type': 'application/x-ndjson; charset=utf-8',
+      'Cache-Control': 'no-cache, no-transform',
+      Connection: 'keep-alive',
+    })
+
+    const controller = new AbortController()
+    ctx.req.once('close', () => {
+      if (!res.writableEnded) {
+        controller.abort()
+      }
+    })
+
+    try {
+      await communityAi.streamAIChat(
+        messages,
+        {
+          provider: body.provider,
+          baseUrl: body.baseUrl,
+          model: body.model,
+          temperature: body.temperature,
+          timeoutMs: body.timeoutMs,
+          systemPrompt: body.systemPrompt,
+        },
+        (chunk) => {
+          if (!res.writableEnded) {
+            res.write(`${JSON.stringify({ type: 'chunk', content: chunk })}\n`)
+          }
+        },
+        controller.signal
+      )
+      if (!res.writableEnded) {
+        res.write(`${JSON.stringify({ type: 'done' })}\n`)
+        res.end()
+      }
+    } catch (error: any) {
+      if (!res.writableEnded) {
+        res.write(`${JSON.stringify({ type: 'error', message: error?.message || 'AI streaming failed' })}\n`)
+        res.end()
+      }
+    }
   } else {
     await next()
   }
@@ -926,6 +1139,7 @@ const server = (port = 3000) => {
   app.use(async (ctx: any, next: any) => await wrapper(ctx, next, customCss))
   app.use(async (ctx: any, next: any) => await wrapper(ctx, next, userExtension))
   app.use(async (ctx: any, next: any) => await wrapper(ctx, next, premiumManage))
+  app.use(async (ctx: any, next: any) => await wrapper(ctx, next, communityRoutes))
   app.use(async (ctx: any, next: any) => await wrapper(ctx, next, setting))
   app.use(async (ctx: any, next: any) => await wrapper(ctx, next, mcpEndpoint))
   app.use(async (ctx: any, next: any) => await wrapper(ctx, next, choose))
@@ -981,15 +1195,49 @@ const server = (port = 3000) => {
     }
 
     if (pty) {
-      const env = JSON.parse(socket.handshake.query.env || '{}')
+      let env: Record<string, string> = {}
+      try {
+        env = JSON.parse(socket.handshake.query.env || '{}')
+      } catch {
+        env = {}
+      }
 
-      const ptyProcess = pty.spawn(shell.getShell(), [], {
-        name: 'xterm-color',
-        cols: 80,
-        rows: 24,
-        cwd: socket.handshake.query.cwd || HOME_DIR,
-        env: { ...process.env, ...env },
-      })
+      const rawCommand = typeof socket.handshake.query.command === 'string'
+        ? socket.handshake.query.command.trim()
+        : ''
+      let args: string[] = []
+      if (typeof socket.handshake.query.args === 'string' && socket.handshake.query.args.trim()) {
+        try {
+          const parsedArgs = JSON.parse(socket.handshake.query.args)
+          if (Array.isArray(parsedArgs)) {
+            args = parsedArgs.map((a: any) => String(a))
+          }
+        } catch {
+          args = []
+        }
+      }
+
+      const targetCommand = rawCommand || shell.getShell()
+      const cwd = socket.handshake.query.cwd || HOME_DIR
+
+      let ptyProcess: NodePty.IPty
+      try {
+        ptyProcess = pty.spawn(targetCommand, args, {
+          name: 'xterm-color',
+          cols: 80,
+          rows: 24,
+          cwd,
+          env: { ...process.env, ...env },
+        })
+      } catch (spawnError: any) {
+        socket.emit(
+          'output',
+          `\r\n\x1b[31mFailed to launch "${targetCommand}": ${spawnError?.message || spawnError}\x1b[0m\r\n` +
+          'Ensure the CLI is installed and available in PATH, or configure its full executable path in Settings -> Agent Terminal.\r\n'
+        )
+        setTimeout(() => socket.disconnect(), 100)
+        return
+      }
 
       ptyProcesses.push(ptyProcess)
 

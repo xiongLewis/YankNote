@@ -600,6 +600,19 @@ export async function installExtension (id: string, url: string): Promise<any> {
 }
 
 /**
+ * Install local offline extension from folder, .tgz, or .zip archive
+ * @param filePath
+ * @returns
+ */
+export async function installLocalExtension (filePath: string): Promise<ApiResult<{ id: string; version: string; displayName: string }>> {
+  return fetchHttp('/api/extensions/install-local', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ filePath }),
+  })
+}
+
+/**
  * Abort extension installation
  * @returns
  */
@@ -632,4 +645,91 @@ export async function enableExtension (id: string): Promise<any> {
  */
 export async function disableExtension (id: string): Promise<any> {
   return fetchHttp(`/api/extensions/disable?id=${encodeURIComponent(id)}`, { method: 'POST' })
+}
+
+export async function fetchMigrationStatus (): Promise<any> {
+  const { data } = await fetchHttp('/api/community/migration/status')
+  return data
+}
+
+export async function backupConfigNow (reason = 'manual'): Promise<{ filename: string | null }> {
+  const { data } = await fetchHttp('/api/community/migration/backup', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ reason }),
+  })
+  return data
+}
+
+export async function migrateLegacyConfig (options: Record<string, boolean> = {}): Promise<any> {
+  const { data } = await fetchHttp('/api/community/migration/migrate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(options),
+  })
+  return data
+}
+
+export async function restoreConfigBackup (filename: string): Promise<any> {
+  const { data } = await fetchHttp('/api/community/migration/restore', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ filename }),
+  })
+  return data
+}
+
+export async function createHistorySnapshot (file: PathItem, content?: string, note = ''): Promise<{ version: string; comment: string }> {
+  const { path, repo } = file
+  const { data } = await fetchHttp('/api/history/snapshot', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ repo, path, content, note }),
+  })
+  return data
+}
+
+export async function searchHistory (file: PathItem, keyword: string): Promise<Array<{ name: string; comment: string; snippet: string }>> {
+  const { path, repo } = file
+  const { data } = await fetchHttp(`/api/history/search?path=${encodeURIComponent(path)}&repo=${encodeURIComponent(repo)}&keyword=${encodeURIComponent(keyword)}`)
+  return data
+}
+
+export function getHistoryExportUrl (file: PathItem, version?: string): string {
+  const params = new URLSearchParams({
+    repo: file.repo,
+    path: file.path,
+  })
+  if (version) {
+    params.set('version', version)
+  }
+  if (JWT_TOKEN) {
+    params.set('_token', JWT_TOKEN)
+  }
+  return `/api/history/export?${params.toString()}`
+}
+
+export async function listDrafts (): Promise<Array<{ id: string; repo: string; path: string; name: string; content: string; updatedAt: number }>> {
+  const { data } = await fetchHttp('/api/community/drafts')
+  return data || []
+}
+
+export async function saveDraft (draft: { id: string; repo: string; path: string; name: string; content: string; updatedAt?: number }): Promise<void> {
+  await fetchHttp('/api/community/drafts', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(draft),
+  })
+}
+
+export async function deleteDraft (id: string): Promise<void> {
+  await fetchHttp(`/api/community/drafts?id=${encodeURIComponent(id)}`, { method: 'DELETE' })
+}
+
+export async function openNewWindow (filePath?: string): Promise<void> {
+  await fetchHttp('/api/community/window/new', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ filePath }),
+  })
 }

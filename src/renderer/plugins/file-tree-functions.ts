@@ -58,6 +58,15 @@ export default {
         { type: 'separator' },
         { id: 'open-in-os', label: t('tree.context-menu.open-in-os'), onClick: () => ctx.doc.openInOS(node) },
         ...(node.type === 'file' ? [
+          {
+            id: 'open-in-new-window',
+            label: t('community.open-in-new-window'),
+            onClick: () => {
+              const repo = ctx.store.state.currentRepo
+              const fullPath = repo ? ctx.utils.path.join(repo.path, node.path) : undefined
+              ctx.api.openNewWindow(fullPath)
+            }
+          },
           { id: 'reveal-in-os', label: t('tree.context-menu.reveal-in-os'), onClick: () => ctx.doc.openInOS(node, true) }
         ] : []),
         { id: 'refresh', label: t('tree.context-menu.refresh'), onClick: () => ctx.tree.refreshTree() },
@@ -139,5 +148,14 @@ export default {
         }
       )
     })
+
+    if (typeof ctx.action?.registerAction === 'function') {
+      ctx.action.registerAction({
+        name: 'window.new-window',
+        description: ctx.i18n.t('community.new-window'),
+        forUser: true,
+        handler: () => ctx.api.openNewWindow(),
+      })
+    }
   }
 } as Plugin

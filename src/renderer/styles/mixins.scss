@@ -1,6 +1,7 @@
 @mixin dark-theme {
   @media screen {
-    html[app-theme=dark] {
+    html[app-theme=dark],
+    html[app-color-scheme=dark] {
       @content
     }
   }

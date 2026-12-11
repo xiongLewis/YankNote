@@ -19,7 +19,10 @@
               <div class="item">
                 <a href="javascript:void(0);" @click="getActionHandler('workbench.show-quick-open')()">{{$t('status-bar.nav.goto')}}...</a>
               </div>
-              <div class="item" v-if="!getPurchased()">
+              <div class="item" v-if="COMMUNITY_EDITION">
+                <a href="javascript:void(0);" @click="openCommunityAi()">{{$t('community.open-community-ai')}}...</a>
+              </div>
+              <div class="item" v-else-if="!getPurchased()">
                 <a href="javascript:void(0);" @click="showPremium()">{{$t('premium.premium')}}...</a>
               </div>
               <div class="item">
@@ -78,6 +81,7 @@ import { useI18n } from '@fe/services/i18n'
 import store from '@fe/support/store'
 import { showManager as showExtensionManager } from '@fe/others/extension'
 import { showPremium, getPurchased } from '@fe/others/premium'
+import { COMMUNITY_EDITION } from '@fe/others/community'
 import { showSettingPanel } from '@fe/services/setting'
 import { createDoc, supported, switchDoc } from '@fe/services/document'
 import { getActionHandler } from '@fe/core/action'
@@ -134,6 +138,10 @@ function openFeedback () {
 
 function openShortcutManager () {
   getActionHandler('keyboard-shortcuts.show-manager')()
+}
+
+function openCommunityAi () {
+  getActionHandler('plugin.community-ai.toggle-panel')?.()
 }
 </script>
 

@@ -89,6 +89,7 @@ vi.mock('@fe/utils', () => ({
 
 vi.mock('@fe/services/theme', () => ({
   getColorScheme: () => 'dark',
+  getMonacoThemeName: () => 'vs-dark',
 }))
 
 vi.mock('@fe/services/setting', () => ({

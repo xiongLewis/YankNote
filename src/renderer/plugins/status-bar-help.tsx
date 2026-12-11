@@ -80,20 +80,25 @@ export default {
             onClick: () => {
               ctx.ui.useModal().alert({
                 title: ctx.i18n.t('about') + ' ' + ctx.i18n.t('app-name'),
-                component: <div style={{ textAlign: 'center' }}>
+                component: <div style={{ textAlign: 'center', lineHeight: 1.6 }}>
                   <img src={logoImg} width="100" height="100" />
+                  <h3 style={{ margin: '6px 0 2px' }}>{ctx.i18n.t('community.edition-name')}</h3>
+                  <p style={{ margin: '4px 0', fontSize: '13px', opacity: 0.85 }}>{ctx.i18n.t('community.unofficial-notice')}</p>
                   <p>{ctx.i18n.t('slogan')}</p>
                   <p>
-                    <a href="https://github.com/purocean/yn/releases" target="_blank">{ctx.version}</a>
+                    <a href="https://github.com/purocean/yn/releases" target="_blank">v{ctx.version} (CE)</a>
                     &nbsp;|&nbsp;
-                    <a href={HOMEPAGE_URL} target="_blank">Homepage</a>
+                    <a href={HOMEPAGE_URL} target="_blank">Upstream</a>
                     &nbsp;|&nbsp;
-                    <a href="https://github.com/purocean/yn" target="_blank">Github</a>
+                    <a href="https://github.com/purocean/yn" target="_blank">GitHub</a>
                     &nbsp;|&nbsp;
-                    <a href="https://blog-purocean.vercel.app/yank-note-01/" target="_blank">Blog</a>
+                    <span>AGPL-3.0</span>
                   </p>
-                  <p style={{ fontSize: '14px' }}>
-                    <span>CopyRight &copy; 2018 - {new Date().getFullYear()}</span>&nbsp;
+                  <p style={{ fontSize: '12px', opacity: 0.78 }}>
+                    {ctx.i18n.t('community.third-party-credits')}
+                  </p>
+                  <p style={{ fontSize: '13px' }}>
+                    <span>Original Copyright &copy; 2018 - {new Date().getFullYear()}</span>&nbsp;
                     <a href="https://github.com/purocean" target="_blank">purocean</a>
                   </p>
                 </div>

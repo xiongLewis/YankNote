@@ -384,7 +384,7 @@ describe('server index module', () => {
       jsonLimit: '50mb',
       formidable: { maxFieldsSize: 268435456 }
     }))
-    expect(mocks.MockKoa.instances[0].middlewares).toHaveLength(23)
+    expect(mocks.MockKoa.instances[0].middlewares).toHaveLength(24)
   })
 
   test('enforces bearer permissions and allow lists before route handlers', async () => {

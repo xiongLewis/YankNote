@@ -182,6 +182,7 @@ describe('file-tree-functions plugin', () => {
       'duplicate',
       'separator',
       'open-in-os',
+      'open-in-new-window',
       'reveal-in-os',
       'create-in-cd',
       'separator',

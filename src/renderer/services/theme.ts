@@ -1,5 +1,7 @@
 import { triggerHook } from '@fe/core/hook'
 import { getPurchased } from '@fe/others/premium'
+import { hasCommunityCapability } from '@fe/others/community'
+import { isValidThemeName, resolveThemeDefinition } from '@fe/others/themes'
 import type { ThemeName } from '@fe/types'
 import * as storage from '@fe/utils/storage'
 import * as ioc from '@fe/core/ioc'
@@ -10,32 +12,42 @@ export interface ThemeStyle {
   css: string,
 }
 
+const APPLIED_UI_VAR_KEYS = ['--ce-editor-bg', '--ce-inline-code-bg', '--ce-inline-code-border']
+
+function prefersDarkMode () {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+}
+
 /**
  * Get current theme name.
  * @returns
  */
-export function getThemeName () {
+export function getThemeName (): ThemeName {
   const theme = document.documentElement.getAttribute('app-theme')
 
-  if (theme === 'dark' || theme === 'light' || theme === 'system') {
+  if (isValidThemeName(theme)) {
     return theme
   }
 
-  return storage.get<ThemeName>('app.theme', 'system')
+  const stored = storage.get<ThemeName>('app.theme', 'system')
+  return isValidThemeName(stored) ? stored : 'system'
 }
 
 /**
  * Get current color schema.
  * @returns
  */
-export function getColorScheme () {
+export function getColorScheme (): 'light' | 'dark' {
   const theme = getThemeName()
+  return resolveThemeDefinition(theme, prefersDarkMode()).colorScheme
+}
 
-  if (theme === 'system') {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  }
-
-  return theme
+/**
+ * Get active Monaco theme identifier for current theme.
+ */
+export function getMonacoThemeName (): string {
+  const theme = getThemeName()
+  return resolveThemeDefinition(theme, prefersDarkMode()).monacoThemeName
 }
 
 /**
@@ -43,11 +55,29 @@ export function getColorScheme () {
  * @param name
  */
 export function setTheme (name: ThemeName) {
-  if (!getPurchased()) {
+  if (!getPurchased() && !hasCommunityCapability('themes')) {
     name = 'light'
   }
 
+  if (!isValidThemeName(name)) {
+    name = 'system'
+  }
+
+  const def = resolveThemeDefinition(name, prefersDarkMode())
+
   document.documentElement.setAttribute('app-theme', name)
+  document.documentElement.setAttribute('app-color-scheme', def.colorScheme)
+  document.documentElement.setAttribute('ce-theme', def.id)
+
+  for (const key of APPLIED_UI_VAR_KEYS) {
+    const val = def.uiVars?.[key]
+    if (val) {
+      document.documentElement.style.setProperty(key, val)
+    } else {
+      document.documentElement.style.removeProperty(key)
+    }
+  }
+
   triggerHook('THEME_CHANGE', { name })
   storage.set('app.theme', name)
 }

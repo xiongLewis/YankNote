@@ -1,8 +1,9 @@
 /* eslint-disable quote-props */
 import type { BaseLanguage } from './en'
+import { communityZhCN } from '../community'
 
 const data: BaseLanguage = {
-  'app-name': 'Yank Note',
+  'app-name': 'Yank Note 社区版',
   'about': '关于',
   'feedback': '反馈',
   'slogan': '一款强大可扩展的 Markdown 编辑器，为生产力而生',
@@ -848,6 +849,7 @@ const data: BaseLanguage = {
     'insert': '插入',
     'compact': '紧凑',
   },
+  ...communityZhCN,
 }
 
 export default data

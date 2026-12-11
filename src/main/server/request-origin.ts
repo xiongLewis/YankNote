@@ -1,13 +1,19 @@
 import type { IncomingHttpHeaders } from 'http'
 
-const desktopOrigin = 'yank-note://localhost'
+const desktopOrigins = new Set(['yank-note://localhost', 'yank-note-ce://localhost'])
+
+function isDesktopOrigin (origin?: string): boolean {
+  return Boolean(origin && desktopOrigins.has(origin))
+}
 
 function parseOrigin (value: unknown, allowPath = false): string | undefined {
   if (typeof value !== 'string' || !value || value.trim() !== value || value === 'null') return
   try {
     const url = new URL(value)
     if (url.username || url.password || (!allowPath && ((url.pathname !== '/' && url.pathname !== '') || url.search || url.hash))) return
-    if (url.protocol === 'yank-note:' && url.host === 'localhost') return desktopOrigin
+    if ((url.protocol === 'yank-note:' || url.protocol === 'yank-note-ce:') && url.host === 'localhost') {
+      return `${url.protocol}//localhost`
+    }
     if (url.protocol !== 'http:' && url.protocol !== 'https:') return
     return url.origin
   } catch (_) {
@@ -27,7 +33,7 @@ export function createRequestOriginGuard (port: number) {
     if (refererHeader !== undefined && !referer) return false
 
     if (internalProtocol) {
-      return (!origin || origin === desktopOrigin) && (!referer || referer === desktopOrigin) &&
+      return (!origin || isDesktopOrigin(origin)) && (!referer || isDesktopOrigin(referer)) &&
         (!headers['sec-fetch-site'] || headers['sec-fetch-site'] === 'same-origin' || headers['sec-fetch-site'] === 'none')
     }
 
@@ -37,10 +43,10 @@ export function createRequestOriginGuard (port: number) {
     if (!targetOrigin) return false
 
     // Electron's privileged, standard scheme connects to the local terminal over HTTP.
-    if (origin === desktopOrigin) {
+    if (isDesktopOrigin(origin)) {
       const target = new URL(targetOrigin)
       return ['localhost', '127.0.0.1', '[::1]'].includes(target.hostname) &&
-        (target.port || '80') === String(port) && (!referer || referer === desktopOrigin)
+        (target.port || '80') === String(port) && (!referer || isDesktopOrigin(referer))
     }
 
     if (origin && origin !== targetOrigin) return false

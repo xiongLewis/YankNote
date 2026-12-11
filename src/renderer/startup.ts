@@ -14,6 +14,7 @@ import { DEFAULT_MARKDOWN_EDITOR_NAME, whenEditorReady } from '@fe/services/edit
 import { getLanguage, setLanguage, t } from '@fe/services/i18n'
 import { fetchSettings } from '@fe/services/setting'
 import { getPurchased, showPremium } from '@fe/others/premium'
+import { hasCommunityCapability } from '@fe/others/community'
 import * as extension from '@fe/others/extension'
 import { getThemeName, setTheme } from '@fe/services/theme'
 import { toggleOutline } from '@fe/services/workbench'
@@ -121,10 +122,15 @@ registerHook('DOC_MOVED', async ({ oldDoc, newDoc }) => {
   }
 })
 
-registerHook('SETTING_FETCHED', () => {
-  if (!getPurchased(true)) {
+registerHook('SETTING_FETCHED', ({ settings }) => {
+  if (!getPurchased(true) && !hasCommunityCapability('themes')) {
     whenEditorReady().then(() => {
       setTheme('light')
+    })
+  } else {
+    const savedTheme = settings?.theme || getThemeName()
+    whenEditorReady().then(() => {
+      setTheme(savedTheme)
     })
   }
 
@@ -164,7 +170,7 @@ registerHook('SETTING_PANEL_AFTER_SHOW', ({ editor }) => {
     const theme = themeEditor.getValue()
     const oldTheme = getThemeName()
     if (oldTheme !== theme) {
-      if (getPurchased()) {
+      if (getPurchased() || hasCommunityCapability('themes')) {
         setTheme(theme)
       } else {
         themeEditor.setValue(oldTheme)

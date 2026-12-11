@@ -1,7 +1,7 @@
 {
   "name": "yank.note",
   "version": "3.93.1",
-  "description": "Yank Note: A highly extensible Markdown editor, designed for productivity.",
+  "description": "Yank Note Community Edition: An unofficial open-source, offline-first Markdown editor based on Yank Note (AGPL-3.0).",
   "main": "dist/main/app.js",
   "license": "AGPL-3.0",
   "author": {
@@ -16,6 +16,10 @@
     "serve:fe": "vite preview",
     "build:main": "tsc --esModuleInterop true --target es2021 --moduleResolution node --module commonjs src/main/app.ts --outDir ./dist && node ./scripts/copy-assets.js",
     "build": "npm run build:fe && npm run build:main",
+    "build:win": "npm run build && electron-builder --win --x64 -p never",
+    "build:win:nsis": "npm run build && electron-builder --win nsis --x64 -p never",
+    "build:win:portable": "npm run build && electron-builder --win portable --x64 -p never",
+    "build:win:dir": "npm run build && electron-builder --win --x64 --dir -p never",
     "lint": "vue-tsc --noEmit --esModuleInterop true && eslint src/ --ext .tsx,.ts,.vue",
     "test": "vitest run --coverage",
     "api-doc": "yarn run typedoc --options .typedoc.json",

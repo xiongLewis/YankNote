@@ -124,7 +124,7 @@ describe('GetStarted', () => {
     expect(itemLinks(wrapper)).toEqual(expect.arrayContaining([
       'tree.context-menu.create-doc...',
       'status-bar.nav.goto...',
-      'premium.premium...',
+      'community.open-community-ai...',
       'status-bar.extension.extension-manager...',
       'status-bar.setting...',
     ]))
@@ -141,7 +141,7 @@ describe('GetStarted', () => {
     expect(mocks.actionHandler).toHaveBeenCalledTimes(1)
 
     await links[2].trigger('click')
-    expect(mocks.showPremium).toHaveBeenCalledTimes(1)
+    expect(mocks.getActionHandler).toHaveBeenCalledWith('plugin.community-ai.toggle-panel')
 
     await links[3].trigger('click')
     expect(mocks.showExtensionManager).toHaveBeenCalledTimes(1)

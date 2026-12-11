@@ -66,6 +66,7 @@ describe('main menus module', () => {
       'get-backend-port': vi.fn(() => 3044),
       'get-dev-frontend-port': vi.fn(() => 8066),
       'get-main-widow': vi.fn(() => ({ webContents: { openDevTools: vi.fn() } })),
+      'new-window': vi.fn(),
       'open-in-browser': vi.fn(),
       'quit': vi.fn(),
       'reload-main-window': vi.fn(),
@@ -97,17 +98,23 @@ describe('main menus module', () => {
     expect(mocks.actions['show-main-window']).toHaveBeenCalled()
 
     expect(template[1]).toMatchObject({
+      label: 'community.new-window',
+    })
+    template[1].click()
+    expect(mocks.actions['new-window']).toHaveBeenCalled()
+
+    expect(template[2]).toMatchObject({
       label: 'app.tray.open-in-browser',
       accelerator: 'accel:open-in-browser',
       visible: true,
     })
-    template[1].click()
+    template[2].click()
     expect(mocks.actions['open-in-browser']).toHaveBeenCalled()
 
-    template[2].click()
+    template[3].click()
     expect(mocks.openPath).toHaveBeenCalledWith('/user-dir')
 
-    const loginItem = template[4]
+    const loginItem = template[5]
     expect(loginItem.checked).toBe(false)
     mocks.getLoginItemSettings.mockReturnValue({ openAtLogin: true })
     loginItem.click(loginItem)
@@ -118,7 +125,7 @@ describe('main menus module', () => {
   test('wires developer, github, updater, and delayed quit tray actions', async () => {
     const { getTrayMenus } = await loadMenus()
     const template = (getTrayMenus() as any).template
-    const devSubmenu = template[6].submenu
+    const devSubmenu = template[7].submenu
 
     expect(devSubmenu[1]).toMatchObject({
       checked: true,
@@ -137,13 +144,13 @@ describe('main menus module', () => {
     expect(mocks.relaunch).toHaveBeenCalled()
     expect(mocks.exit).toHaveBeenCalledWith(1)
 
-    template[7].click()
+    template[8].click()
     expect(mocks.openExternal).toHaveBeenCalledWith('https://github.test/yn')
 
-    template[8].click()
+    template[9].click()
     expect(mocks.checkForUpdates).toHaveBeenCalled()
 
-    template[10].click()
+    template[11].click()
     expect(mocks.actions.quit).not.toHaveBeenCalled()
     vi.advanceTimersByTime(200)
     expect(mocks.actions.quit).toHaveBeenCalled()
@@ -158,6 +165,8 @@ describe('main menus module', () => {
     mainMenu.template[0].submenu[0].click()
     expect(mocks.actions['show-main-window-setting']).toHaveBeenCalled()
     mainMenu.template[0].submenu[1].click()
+    expect(mocks.actions['new-window']).toHaveBeenCalled()
+    mainMenu.template[0].submenu[2].click()
     expect(mocks.actions['toggle-fullscreen']).toHaveBeenCalled()
 
     platform.mockReturnValue('linux')

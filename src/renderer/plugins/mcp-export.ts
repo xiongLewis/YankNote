@@ -264,7 +264,7 @@ async function exportCurrentDocument (ctx: Ctx, opts: ExportOptions, waitOptions
 
   const fileName = `${basename(currentFile.name || 'export.md', MARKDOWN_FILE_EXT)}.${normalizedOpts.toType}`
   const blob = normalizedOpts.toType === 'pdf'
-    ? new Blob([await ctx.export.printCurrentDocumentToPDF(normalizedOpts.pdfOptions, { hidden: true })], { type: 'application/pdf' })
+    ? new Blob([new Uint8Array(await ctx.export.printCurrentDocumentToPDF(normalizedOpts.pdfOptions, { hidden: true }))], { type: 'application/pdf' })
     : await ctx.export.convertCurrentDocument(normalizedOpts)
 
   return {

@@ -27,7 +27,7 @@ describe('url module', () => {
       mode: 'scheme',
       backendPort: 3044,
       devFrontendPort: 5173,
-    })).toBe('yank-note://localhost:?readonly=true&show-status-bar=false&init-repo=main&port=3044')
+    })).toBe('yank-note-ce://localhost:?readonly=true&show-status-bar=false&init-repo=main&port=3044')
   })
 
   test('builds dev and prod http URLs with the expected port', async () => {

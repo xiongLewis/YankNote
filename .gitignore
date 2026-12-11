@@ -12,5 +12,6 @@ b.bat
 *.pfx
 .DS_Store
 .env
-docs
+docs/*
+!docs/*.md
 .idea/

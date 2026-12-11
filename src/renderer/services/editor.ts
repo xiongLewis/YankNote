@@ -8,9 +8,10 @@ import { Alt } from '@fe/core/keybinding'
 import store from '@fe/support/store'
 import { useToast } from '@fe/support/ui/toast'
 import { sleep } from '@fe/utils'
-import { getColorScheme } from './theme'
+import { getMonacoThemeName } from './theme'
 import { getSetting } from './setting'
 import { t } from './i18n'
+import { registerAllCommunityMonacoThemes } from '@fe/others/themes'
 import { language as markdownLanguage } from 'monaco-editor/esm/vs/basic-languages/markdown/markdown.js'
 import type { CustomEditor, CustomEditorCtx } from '@fe/types'
 import { FLAG_READONLY } from '@fe/support/args'
@@ -68,8 +69,9 @@ function getFontFamily () {
 export const getDefaultOptions = (): Monaco.editor.IStandaloneEditorConstructionOptions => ({
   value: '',
   accessibilitySupport: 'off', // prevent ime input flash
-  theme: getColorScheme() === 'dark' ? 'vs-dark' : 'vs',
+  theme: getMonacoThemeName(),
   fontSize: getSetting('editor.font-size', 16),
+  lineHeight: getSetting('editor.line-height', 0) || undefined,
   wordWrap: store.state.wordWrap,
   links: !isElectron,
   // wordWrapColumn: 40,
@@ -619,43 +621,26 @@ registerHook('MONACO_BEFORE_INIT', ({ monaco }) => {
     }
   })
 
-  monaco.editor.defineTheme('vs', {
-    base: 'vs',
-    inherit: true,
-    rules: [
-      { token: 'keyword', foreground: '#0062d1' },
-      { token: 'attribute.name.html', foreground: '#0062d1' },
-      { token: 'attribute.value.html', foreground: '#e52a24' }
-    ],
-    colors: {
-      'editor.background': '#ffffff',
-      'minimap.background': '#f2f2f2',
-      'editor.lineHighlightBackground': '#0000000f',
-      'list.focusHighlightForeground': '#2aaaff',
-    }
-  })
-
-  monaco.editor.defineTheme('vs-dark', {
-    base: 'vs-dark',
-    inherit: true,
-    rules: [],
-    colors: {
-      'editor.background': '#131416',
-      'minimap.background': '#101113',
-      'editor.lineHighlightBackground': '#ffffff13',
-    }
-  })
+  const customTheme = registerAllCommunityMonacoThemes(monaco, getSetting('editor.custom-monaco-theme', ''))
+  if (customTheme) {
+    monaco.editor.setTheme(customTheme)
+  }
 })
 
 registerHook('MONACO_READY', (payload) => {
   monaco = payload.monaco
   editor = payload.editor
 
+  const customTheme = registerAllCommunityMonacoThemes(monaco, getSetting('editor.custom-monaco-theme', ''))
+  monaco.editor.setTheme(customTheme || getMonacoThemeName())
+
   triggerHook('EDITOR_READY', payload)
 })
 
 registerHook('THEME_CHANGE', () => {
-  monaco?.editor.setTheme(getColorScheme() === 'dark' ? 'vs-dark' : 'vs')
+  if (!monaco) return
+  const customTheme = registerAllCommunityMonacoThemes(monaco, getSetting('editor.custom-monaco-theme', ''))
+  monaco.editor.setTheme(customTheme || getMonacoThemeName())
 })
 
 store.watch(() => store.state.wordWrap, (wordWrap) => {
@@ -702,15 +687,24 @@ whenEditorReady().then(({ editor }) => {
 })
 
 registerHook('SETTING_FETCHED', () => {
-  whenEditorReady().then(({ editor }) => {
+  whenEditorReady().then(({ editor, monaco }) => {
     editor.updateOptions(getDefaultOptions())
+    const customTheme = registerAllCommunityMonacoThemes(monaco, getSetting('editor.custom-monaco-theme', ''))
+    monaco.editor.setTheme(customTheme || getMonacoThemeName())
   })
 })
 
 registerHook('SETTING_CHANGED', ({ changedKeys }) => {
-  whenEditorReady().then(({ editor }) => {
+  whenEditorReady().then(({ editor, monaco }) => {
     if (changedKeys.includes('editor.mouse-wheel-zoom')) {
       editor.trigger('keyboard', 'editor.action.fontZoomReset', {})
+    }
+    if (changedKeys.includes('editor.custom-monaco-theme') || changedKeys.includes('theme')) {
+      const customTheme = registerAllCommunityMonacoThemes(monaco, getSetting('editor.custom-monaco-theme', ''))
+      monaco.editor.setTheme(customTheme || getMonacoThemeName())
+    }
+    if (changedKeys.includes('editor.line-height')) {
+      editor.updateOptions({ lineHeight: getSetting('editor.line-height', 0) || undefined })
     }
   })
 })

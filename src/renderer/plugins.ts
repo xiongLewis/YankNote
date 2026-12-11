@@ -86,6 +86,11 @@ import viewLinks from '@fe/plugins/view-links'
 import insertTable from '@fe/plugins/insert-table'
 import textComparator from '@fe/plugins/text-comparator'
 import textAutospace from '@fe/plugins/text-autospace'
+import previewTheme from '@fe/plugins/preview-theme'
+import editorInlineCodeDecoration from '@fe/plugins/editor-inline-code-decoration'
+import markdownGraphviz from '@fe/plugins/markdown-graphviz'
+import draftRecovery from '@fe/plugins/draft-recovery'
+import communityAi from '@fe/plugins/community-ai'
 
 export default [
   buildInRenderers,
@@ -176,4 +181,9 @@ export default [
   insertTable,
   textComparator,
   textAutospace,
+  previewTheme,
+  editorInlineCodeDecoration,
+  markdownGraphviz,
+  draftRecovery,
+  communityAi,
 ]

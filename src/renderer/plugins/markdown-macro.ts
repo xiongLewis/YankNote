@@ -9,6 +9,8 @@ import { readFile } from '@fe/support/api'
 import { getLogger, md5 } from '@fe/utils'
 import { basename, dirname, resolve } from '@fe/utils/path'
 import { getPurchased } from '@fe/others/premium'
+import { hasCommunityCapability } from '@fe/others/community'
+import { getSetting } from '@fe/services/setting'
 import { isPlain } from '@fe/services/document'
 import ctx from '@fe/context'
 
@@ -24,6 +26,8 @@ const magicNewline = '--yn-macro-new-line--'
 
 const AsyncFunction = Object.getPrototypeOf(async () => 0).constructor
 let globalMacroReplacement: Record<string, string> = {}
+const trustedMacroDocs = new Set<string>()
+const pendingMacroConfirmDocs = new Set<string>()
 
 const globalVars = {
   $export: exportVar,
@@ -310,10 +314,29 @@ export default {
           return false
         }
 
+        const docKey = `${file.repo || ''}:${file.path || ''}`
+        const requireConfirm = getSetting('macro.confirm-untrusted', false) && file.repo !== ctx.args.HELP_REPO_NAME
+        if (requireConfirm && !trustedMacroDocs.has(docKey)) {
+          if (!pendingMacroConfirmDocs.has(docKey)) {
+            pendingMacroConfirmDocs.add(docKey)
+            ctx.ui.useModal().confirm({
+              title: t('community.macro.confirm-untrusted'),
+              content: `${file.name || file.path || 'Document'}: ${t('community.macro.confirm-untrusted-desc')}`,
+            }).then(ok => {
+              pendingMacroConfirmDocs.delete(docKey)
+              if (ok) {
+                trustedMacroDocs.add(docKey)
+                render()
+              }
+            })
+          }
+          return false
+        }
+
         const cache = ctx.renderer.getRenderCache('plugin-macro', 'cache', { $define: {} } as CacheItem)
 
         const options = {
-          purchased: getPurchased() || file.repo === ctx.args.HELP_REPO_NAME,
+          purchased: getPurchased() || hasCommunityCapability('localMacro') || file.repo === ctx.args.HELP_REPO_NAME,
           cache,
           autoRerender: true,
         }

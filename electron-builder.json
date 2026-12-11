@@ -1,7 +1,7 @@
 {
-  "appId": "yank.note",
-  "productName": "Yank Note",
-  "copyright": "Copyright 2018-2021 purocean@outlook.com",
+  "appId": "com.yank-note.community",
+  "productName": "Yank Note Community Edition",
+  "copyright": "Copyright 2018-present purocean & Yank Note Community Edition Contributors (AGPL-3.0)",
   "asar": true,
   "asarUnpack": [
     "bin/**/*",
@@ -17,22 +17,35 @@
     "./dist/**",
     "!node_modules/plantuml-pipe/vendor/*"
   ],
-  "artifactName": "Yank-Note-${os}-${arch}-${version}.${ext}",
+  "artifactName": "Yank-Note-CE-${os}-${arch}-${version}.${ext}",
   "directories": {
     "output": "./out/"
   },
   "npmRebuild": false,
   "win": {
     "target": [
-      "zip",
-      "nsis"
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      },
+      {
+        "target": "zip",
+        "arch": ["x64"]
+      }
     ],
     "icon": "./build/icon.ico"
   },
+  "portable": {
+    "artifactName": "Yank-Note-CE-${os}-${arch}-${version}-portable.${ext}"
+  },
   "linux": {
-    "executableName": "yank-note",
+    "executableName": "yank-note-ce",
     "category": "Markdown",
-    "maintainer": "purocean <purocean@outlook.com>",
+    "maintainer": "Yank Note Community Edition Contributors (based on purocean/yn)",
     "icon": "./build/icon.icns",
     "target": [
       "deb",
@@ -46,7 +59,7 @@
     "entitlements": "build/entitlements.mac.plist",
     "entitlementsInherit": "build/entitlements.mac.plist",
     "binaries": [
-      "out/mac/Yank Note.app/Contents/Resources/app.asar.unpacked/bin/darwin-pandoc-2.14.2"
+      "out/mac/Yank Note Community Edition.app/Contents/Resources/app.asar.unpacked/bin/darwin-pandoc-2.14.2"
     ],
     "target": [
       "dmg",
@@ -55,13 +68,30 @@
   },
   "afterSign": "scripts/notarize.js",
   "nsis": {
-    "perMachine": false
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "perMachine": false,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Yank Note Community Edition"
   },
   "fileAssociations": [
     {
       "ext": "md",
       "name": "Markdown File",
-      "description": "Markdown File",
+      "description": "Markdown Document",
+      "role": "Editor"
+    },
+    {
+      "ext": "markdown",
+      "name": "Markdown File",
+      "description": "Markdown Document",
+      "role": "Editor"
+    },
+    {
+      "ext": "mdown",
+      "name": "Markdown File",
+      "description": "Markdown Document",
       "role": "Editor"
     }
   ]

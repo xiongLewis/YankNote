@@ -59,6 +59,7 @@ Menu.setApplicationMenu(getMainMenus())
 
 let fullscreen = false
 let win: TBrowserWindow.BrowserWindow | null = null
+const secondaryWindows = new Set<TBrowserWindow.BrowserWindow>()
 let tray: Tray | null = null
 
 const getOpenFilePathFromArgv = (argv: string[]) => {
@@ -311,6 +312,53 @@ const createWindow = () => {
   })
 }
 
+const createSecondaryWindow = (openFilePath?: string) => {
+  const childWin = new BrowserWindow({
+    maximizable: true,
+    show: false,
+    minWidth: 940,
+    minHeight: 500,
+    backgroundColor: '#282a2b',
+    titleBarStyle: 'hidden',
+    ...(isMacos ? { titleBarOverlay: true } : {
+      titleBarOverlay: {
+        color: '#00000000',
+        height: 30,
+      }
+    }),
+    fullscreenable: true,
+    webPreferences: {
+      webSecurity: false,
+      nodeIntegration: true,
+      contextIsolation: false,
+    },
+    ...(isLinux ? { icon: path.join(__dirname, './assets/icon.png') } : undefined)
+  })
+
+  secondaryWindows.add(childWin)
+  childWin.setMenu(null)
+  childWin.loadURL(getUrl())
+
+  childWin.once('ready-to-show', () => {
+    childWin.show()
+    childWin.focus()
+    if (openFilePath) {
+      const encoded = JSON.stringify(openFilePath)
+      childWin.webContents.executeJavaScript(`window.ctx?.doc?.switchDocByPath?.(${encoded})`, true).catch(() => {})
+    }
+  })
+
+  childWin.on('closed', () => {
+    secondaryWindows.delete(childWin)
+  })
+
+  childWin.webContents.on('will-navigate', (e) => {
+    e.preventDefault()
+  })
+
+  return childWin
+}
+
 const showWindow = (showInCurrentWindow = true) => {
   if (win) {
     const show = () => {
@@ -391,15 +439,24 @@ const reload = async () => {
 const quit = async () => {
   saveWindowBounds()
 
-  if (!win) {
+  if (!win && secondaryWindows.size === 0) {
     app.exit(0)
     return
   }
 
-  await ensureDocumentSaved()
+  if (win) {
+    await ensureDocumentSaved()
+  }
   await killPtyProcesses()
 
-  win.destroy()
+  for (const child of [...secondaryWindows]) {
+    if (!child.isDestroyed?.()) {
+      child.destroy()
+    }
+  }
+  secondaryWindows.clear()
+
+  win?.destroy()
   app.quit()
 }
 
@@ -493,12 +550,17 @@ function refreshMenus () {
   }
 }
 
-async function tryOpenFile (path: string) {
-  console.log('tryOpenFile', path)
-  const stat = await fs.stat(path)
+async function tryOpenFile (filePath: string) {
+  console.log('tryOpenFile', filePath)
+  const stat = await fs.stat(filePath)
 
   if (stat.isFile()) {
-    jsonRPCClient.call.ctx.doc.switchDocByPath(path)
+    const openMode = config.get('window.open-mode', 'tab')
+    if (openMode === 'new-window' && win && !win.webContents.isLoading()) {
+      createSecondaryWindow(filePath)
+      return
+    }
+    jsonRPCClient.call.ctx.doc.switchDocByPath(filePath)
     showWindow()
   } else {
     win && dialog.showMessageBox(win, { message: 'Yank Note only support open file.' })
@@ -512,6 +574,7 @@ async function tryHandleDeepLink (url: string) {
 }
 
 registerAction('show-main-window', showWindow)
+registerAction('new-window', createSecondaryWindow)
 registerAction('hide-main-window', hideWindow)
 registerAction('toggle-fullscreen', toggleFullscreen)
 registerAction('show-main-window-setting', showSetting)

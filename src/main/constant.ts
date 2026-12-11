@@ -6,11 +6,17 @@ import { convertAppPath } from './helper'
 
 const homedir = isWsl ? toWslPath(getWinHomePath()) : os.homedir()
 
-export const APP_NAME = 'yank-note'
+export const APP_NAME = 'yank-note-ce'
+export const APP_DISPLAY_NAME = 'Yank Note Community Edition'
+export const LEGACY_APP_NAME = 'yank-note'
 
 export const HOME_DIR = homedir
+export const LEGACY_USER_DIR = path.join(homedir, LEGACY_APP_NAME)
 export const USER_DIR = path.resolve((yargs.argv['data-dir'] as any) || path.join(homedir, APP_NAME))
 export const CONFIG_FILE = path.join(USER_DIR, 'config.json')
+export const CONFIG_BACKUP_DIR = path.join(USER_DIR, './backups')
+export const DRAFTS_DIR = path.join(USER_DIR, './drafts')
+export const SECRETS_FILE = path.join(USER_DIR, './secrets.json')
 export const STATIC_DIR = path.join(__dirname, '../renderer')
 export const HELP_DIR = path.join(__dirname, '../../help')
 export const ASSETS_DIR = path.join(__dirname, 'assets')

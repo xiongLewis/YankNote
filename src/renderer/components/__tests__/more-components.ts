@@ -58,15 +58,25 @@ vi.mock('@fe/core/hook', () => ({
 vi.mock('@fe/support/args', () => ({
   FLAG_DISABLE_XTERM: false,
   FLAG_DEMO: false,
+  FLAG_MAS: false,
   CSS_VAR_NAME: { PREVIEWER_HEIGHT: '--previewer-height' },
+  DOM_CLASS_NAME: { CODE_SYNTAX_HIGHLIGHT_FONT: 'code-syntax-highlight-font' },
 }))
 
 vi.mock('@fe/services/layout', () => ({
   toggleXterm: mocks.toggleXterm,
 }))
 
+vi.mock('@fe/services/setting', () => ({
+  getSetting: vi.fn((_key: string, defaultValue?: any) => defaultValue),
+}))
+
 vi.mock('@fe/support/env', () => ({
   isElectron: false,
+  isMacOS: false,
+  isWindows: false,
+  isWin: false,
+  isLinux: true,
 }))
 
 vi.mock('@fe/support/embed', () => ({
@@ -110,6 +120,8 @@ vi.mock('@fe/services/export', () => ({
 
 vi.mock('@fe/services/i18n', () => ({
   useI18n: () => ({ t: (key: string) => key }),
+  t: (key: string) => key,
+  getCurrentLanguage: () => 'en',
 }))
 
 vi.mock('@fe/services/editor', () => ({
@@ -134,6 +146,7 @@ vi.mock('@fe/services/document', () => ({
 
 vi.mock('@share/misc', () => ({
   MARKDOWN_FILE_EXT: '.md',
+  DEFAULT_EXCLUDE_REGEX: '',
 }))
 
 vi.mock('../SvgIcon.vue', () => ({

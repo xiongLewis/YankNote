@@ -413,9 +413,8 @@ describe('renderer startup', () => {
         getEditor: () => themeEditor,
       },
     })
-    expect(themeEditor.setValue).toHaveBeenCalledWith('light')
-    expect(mocks.toastShow).toHaveBeenCalledWith('warning', 'premium.need-purchase:Theme')
-    expect(mocks.showPremium).toHaveBeenCalled()
+    expect(themeEditor.setValue).not.toHaveBeenCalledWith('light')
+    expect(mocks.showPremium).not.toHaveBeenCalled()
 
     firstHook('DOC_SWITCHED')()
     vi.runOnlyPendingTimers()

@@ -28,7 +28,7 @@ describe('protocol module', () => {
     await loadProtocol()
 
     expect(mocks.registerSchemesAsPrivileged).toHaveBeenCalledWith([{
-      scheme: 'yank-note',
+      scheme: 'yank-note-ce',
       privileges: {
         supportFetchAPI: true,
         standard: true,
@@ -46,7 +46,7 @@ describe('protocol module', () => {
 
     const { req, res, out } = await transformProtocolRequest({
       method: 'POST',
-      url: 'yank-note://localhost/api',
+      url: 'yank-note-ce://localhost/api',
       headers: {
         'X-Test': 'ok',
       },
@@ -76,7 +76,7 @@ describe('protocol module', () => {
 
     const { req } = await transformProtocolRequest({
       method: 'GET',
-      url: 'yank-note://localhost/api',
+      url: 'yank-note-ce://localhost/api',
       headers: {},
     } as any)
 

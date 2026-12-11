@@ -147,7 +147,7 @@ describe('main updater module', () => {
       mocks.checkHandlers[event] = handler
     })
     mocks.autoUpdater.downloadUpdate.mockResolvedValue(undefined)
-    mocks.configGet.mockImplementation((_key: string, defaultValue: any) => defaultValue)
+    mocks.configGet.mockImplementation((key: string, defaultValue: any) => key === 'updater.enabled' ? true : defaultValue)
     mocks.dialogShowMessageBox.mockResolvedValue({ response: 3 })
     mocks.getAppPath.mockReturnValue('/Applications/Yank Note.app')
     mocks.getLocale.mockReturnValue('en-US')
@@ -273,10 +273,10 @@ describe('main updater module', () => {
     const Provider = mocks.autoUpdater.setFeedURL.mock.calls[0][0].updateProvider
     const provider = new Provider({}, {}, {})
 
-    mocks.configGet.mockReturnValue('github')
+    mocks.configGet.mockImplementation((key: string) => key === 'updater.enabled' ? true : 'github')
     expect(provider.resolveFiles({ version: '2.0.0' })).toEqual([{ source: 'github', info: { version: '2.0.0' } }])
 
-    mocks.configGet.mockReturnValue('yank-note')
+    mocks.configGet.mockImplementation((key: string) => key === 'updater.enabled' ? true : 'yank-note')
     mocks.resolveFiles.mockReturnValue([{ source: 'yank-note' }])
     expect(provider.resolveFiles({ files: [{ url: 'Yank Note Setup.exe' }] })).toEqual([{ source: 'yank-note' }])
     expect(mocks.resolveFiles).toHaveBeenCalledWith(
@@ -307,5 +307,19 @@ describe('main updater module', () => {
     expect(mocks.autoUpdater.setFeedURL).not.toHaveBeenCalled()
     expect(mocks.autoUpdater.checkForUpdates).not.toHaveBeenCalled()
     delete (process as any).mas
+  })
+
+  test('auto-updater is disabled by default in Community Edition', async () => {
+    mocks.configGet.mockImplementation((_key: string, defaultValue: any) => defaultValue)
+    const updater = await loadUpdater()
+    await flushReady()
+
+    vi.advanceTimersByTime(2000)
+    updater.checkForUpdates()
+    updater.autoCheckForUpdates()
+    updater.changeSource()
+
+    expect(mocks.autoUpdater.setFeedURL).not.toHaveBeenCalled()
+    expect(mocks.autoUpdater.checkForUpdates).not.toHaveBeenCalled()
   })
 })

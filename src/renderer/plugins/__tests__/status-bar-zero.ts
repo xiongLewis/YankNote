@@ -94,6 +94,7 @@ function createCtx (overrides: Record<string, any> = {}) {
     },
     setting: {
       showSettingPanel: vi.fn(),
+      setSetting: vi.fn(),
     },
     showExtensionManager: vi.fn(),
     showPremium: vi.fn(),
@@ -247,12 +248,12 @@ describe('status-bar zero coverage plugins', () => {
     ])
   })
 
-  it('switches theme from status menu and registered action with premium checks', async () => {
+  it('switches theme from status menu list and registered action in Community Edition', async () => {
     setupBaseMocks()
     const { default: plugin } = await import('../status-bar-theme')
-    const warningToast = { show: vi.fn() }
+    const infoToast = { show: vi.fn() }
     const ctx = createCtx({
-      ui: { useToast: vi.fn(() => warningToast) },
+      ui: { useToast: vi.fn(() => infoToast) },
     })
     plugin.register(ctx)
 
@@ -261,14 +262,15 @@ describe('status-bar zero coverage plugins', () => {
 
     const menu = applyMenus(ctx)['status-bar-theme']
     expect(menu.icon).toBe('sun-solid')
-    menu.onClick()
-    expect(ctx.theme.setTheme).toHaveBeenCalledWith('dark')
-    expect(warningToast.show).toHaveBeenCalledWith('info', 'status-bar.theme.tips:status-bar.theme.dark')
+    expect(menu.list.length).toBeGreaterThanOrEqual(11)
+    item(menu, 'theme-vscode-dark-plus').onClick()
+    expect(ctx.theme.setTheme).toHaveBeenCalledWith('vscode-dark-plus')
+    expect(infoToast.show).toHaveBeenCalledWith('info', expect.stringContaining('status-bar.theme.tips'))
 
     ctx.getPremium.mockReturnValue(false)
     ctx.actions.get('plugin.status-bar-theme.switch').handler()
-    expect(ctx.showPremium).toHaveBeenCalledTimes(1)
-    expect(warningToast.show).toHaveBeenCalledWith('warning', 'premium.need-purchase:Theme')
+    expect(ctx.theme.setTheme).toHaveBeenCalledWith('dark')
+    expect(ctx.showPremium).not.toHaveBeenCalled()
   })
 
   it('registers document info menu, focuses editor and adds styles', async () => {
@@ -342,13 +344,14 @@ describe('status-bar zero coverage plugins', () => {
     expect(ctx.editor.getEditor).toHaveBeenCalledTimes(2)
   })
 
-  it('runs premium confetti handler from menu and action', async () => {
+  it('runs confetti handler from menu and action in Community Edition', async () => {
     setupBaseMocks()
     const { default: plugin } = await import('../status-bar-premium')
     const ctx = createCtx()
     plugin.register(ctx)
 
     const menu = applyMenus(ctx)['status-bar-confetti']
+    expect(menu.title).toBe('community.edition-badge')
     menu.onClick()
     expect(ctx.lib.confetti).toHaveBeenCalledWith(expect.objectContaining({
       particleCount: 150,
@@ -357,8 +360,8 @@ describe('status-bar zero coverage plugins', () => {
 
     ctx.getPremium.mockReturnValue(false)
     ctx.actions.get('plugin.status-bar-confetti.show').handler()
-    expect(ctx.showPremium).toHaveBeenCalledTimes(1)
-    expect(ctx.theme.addStyles).toHaveBeenCalledWith(expect.stringContaining('status-bar-confetti'))
+    expect(ctx.lib.confetti).toHaveBeenCalledTimes(2)
+    expect(ctx.showPremium).not.toHaveBeenCalled()
   })
 
   it('registers terminal menu and invokes toggle action', async () => {

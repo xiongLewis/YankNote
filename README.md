@@ -1,3 +1,13 @@
+> **Yank Note Community Edition (`yank-note-ce`)**
+>
+> This repository is an **unofficial open-source community fork** derived from [purocean/yn](https://github.com/purocean/yn) under **AGPL-3.0**. It provides offline-first themes (including VSCode Dark+), decoupled preview themes, local Graphviz & safe macros, enhanced history & crash recovery, multi-window sync, local extension installation, provider-agnostic Community AI, multi-session AI Agent terminal, and Windows x64 packaging—without cracking or spoofing upstream commercial licenses.
+>
+> - Documentation: [COMMUNITY_EDITION.md](./COMMUNITY_EDITION.md) | [MIGRATION.md](./MIGRATION.md) | [CHANGELOG_CE.md](./CHANGELOG_CE.md)
+> - Source Audit & Legal: [docs/FEATURE_AUDIT.md](./docs/FEATURE_AUDIT.md) | [NOTICE](./NOTICE) | [LICENSE](./LICENSE)
+> - Upstream Project: https://github.com/purocean/yn
+
+---
+
 # Yank Note
 
 A **highly extensible** Markdown editor, designed for productivity. **[Download](https://github.com/purocean/yn/releases)** | **[Try it Online >>>](https://demo.yank-note.com/)**

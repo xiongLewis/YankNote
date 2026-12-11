@@ -24,6 +24,14 @@ let progressBar: any = null
 const isAppx = app.getAppPath().indexOf('\\WindowsApps\\') > -1
 let disabled = isAppx || (process as any).mas
 
+const isUpdaterEnabled = () => {
+  if (disabled) {
+    return false
+  }
+
+  return Boolean(config.get('updater.enabled', false))
+}
+
 class UpdateProvider extends GitHubProvider {
   constructor (options: any, updater: any, runtimeOptions: any) {
     super(options, updater, runtimeOptions)
@@ -85,7 +93,7 @@ class UpdateProvider extends GitHubProvider {
 }
 
 const init = (call?: () => void) => {
-  if (disabled) {
+  if (!isUpdaterEnabled()) {
     return
   }
 
@@ -199,7 +207,7 @@ const init = (call?: () => void) => {
 }
 
 export function checkForUpdates () {
-  if (disabled) {
+  if (!isUpdaterEnabled()) {
     return
   }
 
@@ -216,7 +224,7 @@ export function checkForUpdates () {
 }
 
 export function autoCheckForUpdates () {
-  if (disabled) {
+  if (!isUpdaterEnabled()) {
     return
   }
 
@@ -226,6 +234,10 @@ export function autoCheckForUpdates () {
 }
 
 export function changeSource () {
+  if (!isUpdaterEnabled()) {
+    return
+  }
+
   autoUpdater.checkForUpdates()
 }
 

@@ -1,0 +1,38 @@
+Yank Note Community Edition
+Copyright (c) 2026 Yank Note Community Edition Contributors
+
+This software is an unofficial, independent community fork derived from Yank Note:
+  Upstream project: https://github.com/purocean/yn
+  Upstream author: purocean and contributors
+  License: GNU Affero General Public License v3.0 (AGPL-3.0)
+
+See the LICENSE file in this repository for the full text of the AGPL-3.0 license.
+
+DISCLAIMER
+----------
+Yank Note Community Edition is NOT affiliated with, endorsed by, or officially
+supported by the upstream Yank Note author or commercial services.
+
+- This project does NOT crack, bypass, spoof, or forge upstream commercial
+  licenses, activation servers, or third-party paid extensions.
+- All Community Edition capabilities are independently implemented open-source
+  local features governed by AGPL-3.0.
+- Third-party commercial extensions continue to enforce their own license checks
+  and require legitimate authorization from their respective authors.
+- Upstream automatic updates are disabled by default to avoid cross-channel
+  conflicts with official Yank Note releases.
+
+THIRD-PARTY OPEN SOURCE COMPONENTS
+----------------------------------
+This distribution bundles or depends on open-source software including, but not
+limited to:
+- Electron (MIT)
+- Vue 3 & Vite (MIT)
+- Monaco Editor (MIT)
+- markdown-it & plugins (MIT)
+- xterm.js & node-pty (MIT)
+- @viz-js/viz (MIT / EPL-1.0 Graphviz WASM)
+- KaTeX, Mermaid, Reveal.js, Highlight.js, Prism (MIT / BSD)
+
+Please refer to package.json and respective package licenses for complete
+attribution details.

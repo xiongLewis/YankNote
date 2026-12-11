@@ -1,4 +1,5 @@
 import type { Plugin } from '@fe/context'
+import { COMMUNITY_EDITION } from '@fe/others/community'
 
 export default {
   name: 'status-bar-confetti',
@@ -7,7 +8,7 @@ export default {
     const actionName = 'plugin.status-bar-confetti.show'
 
     function handler () {
-      if (!ctx.getPremium()) {
+      if (!ctx.getPremium() && !COMMUNITY_EDITION) {
         ctx.showPremium()
       } else {
         ctx.lib.confetti({
@@ -49,35 +50,39 @@ export default {
           <path style="fill:currentColor;" d="M332.436,432.736c-4.272,0-8.544-1.631-11.805-4.892L84.496,191.712  c-6.522-6.516-6.522-17.093,0-23.611c6.522-6.522,17.089-6.522,23.611,0l236.133,236.133c6.522,6.516,6.522,17.093,0,23.611  C340.979,431.105,336.708,432.736,332.436,432.736z"/>
           <path style="fill:currentColor;" d="M320.63,427.844c3.261,3.261,7.534,4.892,11.805,4.892s8.544-1.631,11.805-4.892  c6.522-6.516,6.522-17.093,0-23.611L226.174,286.168l-23.611,23.611L320.63,427.844z"/>
         </svg>`,
-        title: ctx.getPremium() ? undefined : ctx.i18n.t('premium.upgrade'),
+        title: COMMUNITY_EDITION
+          ? ctx.i18n.t('community.edition-badge')
+          : (ctx.getPremium() ? undefined : ctx.i18n.t('premium.upgrade')),
         onClick: handler,
         list: []
       }
     })
 
-    ctx.theme.addStyles(`
-      html[premium="false"] .status-bar-menu-wrapper > .status-bar-menu[data-id="${id}"] {
-        background-color: rgb(0 122 204 / 47%);
-        background-image: linear-gradient(90deg, rgba(218, 119, 242, 0.4), rgba(218, 119, 242, 0));
-        animation: blink-${id} 1s 7;
-      }
-
-      html[premium="false"] .status-bar-menu-wrapper > .status-bar-menu[data-id="${id}"]:hover {
-        background: rgb(0 122 204 / 100%);
-      }
-
-      @keyframes blink-${id} {
-        0% {
+    if (!COMMUNITY_EDITION) {
+      ctx.theme.addStyles(`
+        html[premium="false"] .status-bar-menu-wrapper > .status-bar-menu[data-id="${id}"] {
           background-color: rgb(0 122 204 / 47%);
+          background-image: linear-gradient(90deg, rgba(218, 119, 242, 0.4), rgba(218, 119, 242, 0));
+          animation: blink-${id} 1s 7;
         }
-        50% {
-          background-color: rgb(0 122 204 / 100%);
+
+        html[premium="false"] .status-bar-menu-wrapper > .status-bar-menu[data-id="${id}"]:hover {
+          background: rgb(0 122 204 / 100%);
         }
-        100% {
-          background-color: rgb(0 122 204 / 47%);
+
+        @keyframes blink-${id} {
+          0% {
+            background-color: rgb(0 122 204 / 47%);
+          }
+          50% {
+            background-color: rgb(0 122 204 / 100%);
+          }
+          100% {
+            background-color: rgb(0 122 204 / 47%);
+          }
         }
-      }
-    `)
+      `)
+    }
 
     ctx.action.registerAction({
       name: actionName,

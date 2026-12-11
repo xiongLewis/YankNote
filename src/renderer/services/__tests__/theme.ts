@@ -1,5 +1,6 @@
 const mocks = vi.hoisted(() => ({
   purchased: true,
+  communityThemesEnabled: true,
   triggerHook: vi.fn(),
   storage: new Map<string, unknown>(),
   ioc: new Map<string, any[]>(),
@@ -14,6 +15,10 @@ vi.mock('@fe/core/hook', () => ({
 
 vi.mock('@fe/others/premium', () => ({
   getPurchased: () => mocks.purchased,
+}))
+
+vi.mock('@fe/others/community', () => ({
+  hasCommunityCapability: (key: string) => key === 'themes' ? mocks.communityThemesEnabled : true,
 }))
 
 vi.mock('@fe/utils/storage', () => ({
@@ -43,6 +48,7 @@ vi.mock('@fe/core/ioc', () => ({
 beforeEach(() => {
   vi.resetModules()
   mocks.purchased = true
+  mocks.communityThemesEnabled = true
   mocks.storage.clear()
   mocks.ioc.clear()
   mocks.mediaListeners = []
@@ -51,6 +57,8 @@ beforeEach(() => {
   mocks.triggerHook.mockClear()
   document.head.innerHTML = ''
   document.documentElement.removeAttribute('app-theme')
+  document.documentElement.removeAttribute('app-color-scheme')
+  document.documentElement.removeAttribute('ce-theme')
   vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => ({
     matches: query === 'print' ? mocks.printMatches : mocks.darkMatches,
     media: query,
@@ -76,33 +84,40 @@ test('reads explicit app theme or falls back to stored theme', async () => {
 
   expect(theme.getThemeName()).toBe('system')
 
-  mocks.storage.set('app.theme', 'dark')
-  expect(theme.getThemeName()).toBe('dark')
+  mocks.storage.set('app.theme', 'vscode-dark-plus')
+  expect(theme.getThemeName()).toBe('vscode-dark-plus')
 
   document.documentElement.setAttribute('app-theme', 'light')
   expect(theme.getThemeName()).toBe('light')
 })
 
-test('resolves system color scheme through match media', async () => {
+test('resolves system color scheme and community preset color scheme', async () => {
   const theme = await import('@fe/services/theme')
 
   mocks.darkMatches = true
   expect(theme.getColorScheme()).toBe('dark')
 
-  document.documentElement.setAttribute('app-theme', 'light')
+  document.documentElement.setAttribute('app-theme', 'vscode-dark-plus')
+  expect(theme.getColorScheme()).toBe('dark')
+  expect(theme.getMonacoThemeName()).toBe('ce-vscode-dark-plus')
+
+  document.documentElement.setAttribute('app-theme', 'solarized-light')
   expect(theme.getColorScheme()).toBe('light')
+  expect(theme.getMonacoThemeName()).toBe('ce-solarized-light')
 })
 
-test('sets theme, persists it, and gates premium themes', async () => {
+test('sets community themes without premium license and respects fallback gate', async () => {
   const theme = await import('@fe/services/theme')
 
-  theme.setTheme('dark')
-
-  expect(document.documentElement.getAttribute('app-theme')).toBe('dark')
-  expect(mocks.storage.get('app.theme')).toBe('dark')
-  expect(mocks.triggerHook).toHaveBeenLastCalledWith('THEME_CHANGE', { name: 'dark' })
-
   mocks.purchased = false
+  theme.setTheme('vscode-dark-plus')
+
+  expect(document.documentElement.getAttribute('app-theme')).toBe('vscode-dark-plus')
+  expect(document.documentElement.getAttribute('app-color-scheme')).toBe('dark')
+  expect(mocks.storage.get('app.theme')).toBe('vscode-dark-plus')
+  expect(mocks.triggerHook).toHaveBeenLastCalledWith('THEME_CHANGE', { name: 'vscode-dark-plus' })
+
+  mocks.communityThemesEnabled = false
   theme.setTheme('system')
 
   expect(document.documentElement.getAttribute('app-theme')).toBe('light')

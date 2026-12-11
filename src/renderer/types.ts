@@ -323,7 +323,10 @@ export namespace Components {
   export namespace XTerm {
     export type InitOpts = {
       cwd?: string,
-      env?: Record<string, string>
+      env?: Record<string, string>,
+      command?: string,
+      args?: string[],
+      profileId?: string,
       onDisconnect?: () => void,
     } & ITerminalOptions
 
@@ -341,10 +344,22 @@ export namespace Components {
 
 export type FileSort = { by: 'mtime' | 'birthtime' | 'name' | 'serial', order: 'asc' | 'desc' }
 
-export type ThemeName = 'system' | 'dark' | 'light'
+export type ThemeName =
+  | 'system'
+  | 'dark'
+  | 'light'
+  | 'vscode-dark-plus'
+  | 'vscode-light-plus'
+  | 'one-dark'
+  | 'github-light'
+  | 'github-dark'
+  | 'dracula'
+  | 'monokai'
+  | 'solarized-light'
+  | 'solarized-dark'
 export type LanguageName = 'system' | Language
 export type ExportType = 'print' | 'pdf' | 'docx' | 'html' | 'rst' | 'adoc'
-export type SettingGroup = 'repos' | 'appearance' | 'editor' | 'image' | 'proxy' | 'other' | 'macros' | 'render'
+export type SettingGroup = 'repos' | 'appearance' | 'preview' | 'editor' | 'image' | 'proxy' | 'other' | 'macros' | 'render' | 'ai' | 'terminal' | 'community'
 export type RegistryHostname = 'registry.npmjs.org' | 'registry.npmmirror.com'
 export type Keybinding = { type: 'workbench' | 'editor' | 'application', keys: string | null, binding?: string | null, command: string }
 
@@ -487,6 +502,33 @@ export interface BuildInSettings {
   'keep-running-after-closing-window': boolean,
   'hide-main-window-on-startup': boolean,
   'plantuml-api': string,
+  'editor.line-height': number,
+  'editor.inline-code-decoration': boolean,
+  'editor.custom-monaco-theme': string,
+  'preview.color-mode': 'follow-app' | 'light' | 'dark',
+  'preview.theme-preset': 'default' | 'github' | 'vscode' | 'academic' | 'minimal' | 'solarized',
+  'preview.custom-css-file': string,
+  'preview.custom-theme-dir': string,
+  'preview.font-size': number,
+  'preview.line-height': number,
+  'preview.heading-color': string,
+  'preview.code-theme': 'default' | 'vscode-dark' | 'github' | 'soft',
+  'macro.confirm-untrusted': boolean,
+  'doc-history.dir': string,
+  'doc-history.retention-days': number,
+  'doc-history.max-storage-mb': number,
+  'doc-history.auto-snapshot-interval': number,
+  'window.open-mode': 'tab' | 'new-window',
+  'updater.enabled': boolean,
+  'ai.provider': 'openai-compatible' | 'gemini' | 'deepseek' | 'ollama' | 'lmstudio',
+  'ai.base-url': string,
+  'ai.model': string,
+  'ai.timeout-ms': number,
+  'ai.temperature': number,
+  'ai.system-prompt': string,
+  'ai.inline-completion': boolean,
+  'terminal.profiles': string,
+  'terminal.confirm-run': boolean,
 }
 
 export type BuildInActions = {

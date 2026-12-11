@@ -114,6 +114,7 @@
                     v-if="currentExtension.requirements.premium"
                     class="tag"
                     style="cursor: pointer;"
+                    :title="$t('community.extensions.third-party-license-note')"
                     @click="showPremium()"
                   >
                     <span>{{ $t('extension.requirement') }}</span>
@@ -200,6 +201,12 @@
                 <input type="checkbox" v-model="autoUpgrade" />
                 <b>{{$t('extension.auto-upgrade')}}</b>
               </label>
+              <button
+                class="small tr local-install-btn"
+                :title="$t('community.extensions.install-local-desc')"
+                :disabled="!!installing"
+                @click="installLocalPackage"
+              >{{ $t('community.extensions.install-local') }}</button>
             </div>
             <div class="right">
               <template v-if="reloadRequired">
@@ -486,6 +493,35 @@ async function installLatest (extension?: Extension) {
   }
 
   await install(extension)
+}
+
+async function installLocalPackage () {
+  try {
+    const res = await api.choosePath({
+      title: $t.value('community.extensions.install-local'),
+      properties: ['openFile', 'openDirectory'],
+      filters: [
+        { name: 'Extension Package (*.tgz, *.tar.gz, *.zip)', extensions: ['tgz', 'gz', 'zip'] },
+      ],
+    })
+    if (res.canceled || !res.filePaths?.length) {
+      return
+    }
+    const targetPath = res.filePaths[0]
+    installing.value = targetPath.split(/[\\/]/).pop() || 'local'
+    const installed = await api.installLocalExtension(targetPath)
+    await refreshInstalledExtensions()
+    dirty.value = true
+    if (installed?.data?.id) {
+      choose(installed.data.id)
+    }
+    useToast().show('info', `${$t.value('community.extensions.install-local-success')}: ${installed?.data?.displayName || installed?.data?.id || ''}`)
+  } catch (error: any) {
+    logger.error('installLocalPackage', error)
+    useToast().show('warning', error.message || 'Install local extension failed')
+  } finally {
+    installing.value = ''
+  }
 }
 
 async function getInstallVersions (extension: Extension) {
@@ -1059,6 +1095,10 @@ iframe {
       input {
         margin-right: 4px;
       }
+    }
+
+    .local-install-btn {
+      margin-left: 12px;
     }
   }
 

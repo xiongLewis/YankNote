@@ -1,6 +1,18 @@
 import * as fs from 'fs-extra'
 import * as path from 'path'
-import { USER_DIR, USER_PLUGIN_DIR, USER_THEME_DIR, RESOURCES_DIR, BUILD_IN_STYLES, PANDOC_REFERENCE_FILE, HISTORY_DIR, USER_EXTENSION_DIR } from './constant'
+import {
+  USER_DIR,
+  USER_PLUGIN_DIR,
+  USER_THEME_DIR,
+  RESOURCES_DIR,
+  BUILD_IN_STYLES,
+  PANDOC_REFERENCE_FILE,
+  HISTORY_DIR,
+  USER_EXTENSION_DIR,
+  CONFIG_BACKUP_DIR,
+  DRAFTS_DIR,
+} from './constant'
+import { ensureConfigSchemaUpgrade } from './server/config-migration'
 import './updater'
 
 export default function () {
@@ -24,6 +36,14 @@ window.registerPlugin({
   fs.ensureDirSync(USER_THEME_DIR)
   fs.ensureDirSync(HISTORY_DIR)
   fs.ensureDirSync(USER_EXTENSION_DIR)
+  if (CONFIG_BACKUP_DIR) {
+    fs.ensureDirSync(CONFIG_BACKUP_DIR)
+  }
+  if (DRAFTS_DIR) {
+    fs.ensureDirSync(DRAFTS_DIR)
+  }
+
+  ensureConfigSchemaUpgrade()
 
   BUILD_IN_STYLES.forEach(style => {
     fs.writeFileSync(

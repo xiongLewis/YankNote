@@ -1,5 +1,7 @@
 import type { Plugin } from '@fe/context'
 import type { ThemeName } from '@fe/types'
+import { hasCommunityCapability } from '@fe/others/community'
+import { BUILTIN_THEME_NAMES, COMMUNITY_THEMES } from '@fe/others/themes'
 
 export default {
   name: 'status-bar-theme',
@@ -11,37 +13,52 @@ export default {
     const id = 'status-bar-theme'
     const actionName = 'plugin.status-bar-theme.switch'
 
-    function handler () {
-      const theme = ctx.theme.getThemeName()
-      const nextTheme = {
-        light: 'dark',
-        dark: 'system',
-        system: 'light',
-      }[theme] as ThemeName
+    function getThemeLabel (theme: ThemeName) {
+      return ctx.i18n.t(`community.themes.${theme}` as any) || (theme === 'system' ? 'System' : COMMUNITY_THEMES[theme]?.label || theme)
+    }
 
-      if (ctx.getPremium()) {
-        ctx.theme.setTheme(nextTheme as any)
-        ctx.ui.useToast().show('info', ctx.i18n.t('status-bar.theme.tips', ctx.i18n.t(`status-bar.theme.${nextTheme}`)))
+    function selectTheme (nextTheme: ThemeName) {
+      if (ctx.getPremium() || hasCommunityCapability('themes')) {
+        ctx.theme.setTheme(nextTheme)
+        ctx.setting.setSetting('theme', nextTheme)
+        ctx.ui.useToast().show('info', ctx.i18n.t('status-bar.theme.tips', getThemeLabel(nextTheme)))
       } else {
         ctx.ui.useToast().show('warning', ctx.i18n.t('premium.need-purchase', 'Theme'))
         ctx.showPremium()
       }
     }
 
+    function handler () {
+      const theme = ctx.theme.getThemeName()
+      const idx = BUILTIN_THEME_NAMES.indexOf(theme)
+      const nextTheme = BUILTIN_THEME_NAMES[(idx + 1) % BUILTIN_THEME_NAMES.length]
+      selectTheme(nextTheme)
+    }
+
     ctx.statusBar.tapMenus(menus => {
       const theme = ctx.theme.getThemeName()
-      const icon = {
-        light: 'sun-solid',
-        dark: 'moon-solid',
-        system: 'circle-half-stroke-solid',
-      }[theme]
+      const colorScheme = typeof ctx.theme.getColorScheme === 'function'
+        ? ctx.theme.getColorScheme()
+        : (theme === 'dark' ? 'dark' : 'light')
+      const icon = theme === 'system'
+        ? 'circle-half-stroke-solid'
+        : colorScheme === 'dark'
+          ? 'moon-solid'
+          : 'sun-solid'
 
       menus[id] = {
         id,
         position: 'right',
-        tips: ctx.i18n.t('status-bar.theme.tips', ctx.i18n.t(`status-bar.theme.${theme}`)) + ' ' + ctx.keybinding.getKeysLabel(actionName),
+        title: getThemeLabel(theme),
+        tips: ctx.i18n.t('status-bar.theme.tips', getThemeLabel(theme)) + ' ' + ctx.keybinding.getKeysLabel(actionName),
         icon,
-        onClick: handler
+        list: BUILTIN_THEME_NAMES.map(item => ({
+          id: `theme-${item}`,
+          type: 'normal' as const,
+          title: getThemeLabel(item),
+          checked: item === theme,
+          onClick: () => selectTheme(item),
+        })),
       }
     })
 

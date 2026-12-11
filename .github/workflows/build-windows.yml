@@ -1,0 +1,88 @@
+name: Build Windows x64 (Community Edition)
+
+on:
+  push:
+    branches:
+      - feature/community-edition
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - feature/community-edition
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-windows-x64:
+    runs-on: windows-2022
+    permissions:
+      contents: read
+
+    steps:
+      - name: Configure git line endings
+        run: git config --global core.autocrlf false
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Python (for node-gyp / node-pty)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Rebuild native node-pty for Electron x64
+        run: npx electron-rebuild -f -w node-pty --arch=x64
+
+      - name: Download Pandoc and PlantUML helpers
+        run: |
+          node scripts/download-pandoc.js
+          node scripts/download-plantuml.js
+
+      - name: Lint and type-check
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build renderer and main bundles
+        run: npm run build
+
+      - name: Package Windows x64 (NSIS, Portable, ZIP)
+        run: npx electron-builder --win --x64 -p never
+
+      - name: Verify native node-pty artifact and generate SHA256SUMS
+        shell: pwsh
+        run: |
+          $ptyPath = "out/win-unpacked/resources/app.asar.unpacked/node_modules/node-pty/build/Release/pty.node"
+          if (!(Test-Path $ptyPath)) {
+            throw "Expected node-pty native module missing: $ptyPath"
+          }
+          $files = Get-ChildItem -Path out -File | Where-Object { $_.Extension -in ".exe", ".zip" }
+          $lines = foreach ($f in $files) {
+            $h = (Get-FileHash -Path $f.FullName -Algorithm SHA256).Hash.ToLower()
+            "$h  $($f.Name)"
+          }
+          $lines | Set-Content -Path "out/SHA256SUMS.txt" -Encoding UTF8
+          Get-Content "out/SHA256SUMS.txt"
+
+      - name: Upload Windows x64 build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: yank-note-ce-win-x64
+          path: |
+            out/Yank-Note-CE-*.exe
+            out/Yank-Note-CE-*.zip
+            out/SHA256SUMS.txt
+          retention-days: 30

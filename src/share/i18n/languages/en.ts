@@ -1,7 +1,8 @@
 /* eslint-disable quote-props */
+import { communityEn } from '../community'
 
 const data = {
-  'app-name': 'Yank Note',
+  'app-name': 'Yank Note Community Edition',
   'about': 'About',
   'feedback': 'Feedback',
   'slogan': 'A highly extensible Markdown editor, designed for productivity.',
@@ -847,6 +848,7 @@ const data = {
     'insert': 'Insert',
     'compact': 'Compact',
   },
+  ...communityEn,
 }
 
 export type BaseLanguage = typeof data

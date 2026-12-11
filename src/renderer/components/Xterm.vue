@@ -152,9 +152,16 @@ export default defineComponent({
         return
       }
 
-      const query = {
+      const query: Record<string, string> = {
         cwd: opts?.cwd || '',
         env: JSON.stringify(opts?.env || {}),
+      }
+
+      if (opts?.command) {
+        query.command = opts.command
+      }
+      if (opts?.args && opts.args.length > 0) {
+        query.args = JSON.stringify(opts.args)
       }
 
       if (!socket) {

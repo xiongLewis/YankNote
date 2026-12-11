@@ -15,6 +15,23 @@ declare module 'markdown-it-multimd-table'
 declare module 'markdown-it-katex'
 declare module 'markdown-it-emoji/dist/full.cjs.js'
 declare module 'markdown-it-emoji/lib/data/full.mjs'
+declare module 'markdown-it-github-alerts' {
+  import type MarkdownIt from 'markdown-it'
+  const plugin: MarkdownIt.PluginWithOptions<Record<string, any>>
+  export default plugin
+}
+declare module 'markdown-it-github-alerts/styles/github-base.css?inline' {
+  const css: string
+  export default css
+}
+declare module 'markdown-it-github-alerts/styles/github-colors-light.css?inline' {
+  const css: string
+  export default css
+}
+declare module 'markdown-it-github-alerts/styles/github-colors-dark-class.css?inline' {
+  const css: string
+  export default css
+}
 declare module 'joplin-turndown-plugin-gfm'
 declare module '@json-editor/json-editor'
 declare module 'monaco-editor/esm/vs/basic-languages/markdown/markdown.js'

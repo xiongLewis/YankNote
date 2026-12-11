@@ -99,9 +99,14 @@ function withRepo<T> (repo = 'main', callback: (repoPath: string, ...targetPath:
   }))
 }
 
+function getHistoryDir () {
+  const customDir = String(config.get('doc-history.dir', '') || '').trim()
+  return customDir ? path.resolve(customDir) : HISTORY_DIR
+}
+
 function getHistoryFilePath (filePath: string) {
   const historyFileName = path.basename(filePath) + '.' + crypto.createHash('md5').update(filePath).digest('hex') + '.zip'
-  return path.join(HISTORY_DIR, historyFileName)
+  return path.join(getHistoryDir(), historyFileName)
 }
 
 function readHistoryZip (zipFilePath: string) {
@@ -116,6 +121,8 @@ function readHistoryZip (zipFilePath: string) {
 }
 
 function writeHistoryZip (zip: AdmZip, zipFilePath: string) {
+  fs.ensureDirSync(path.dirname(zipFilePath))
+
   // store only
   zip.getEntries().forEach(entry => {
     entry.header.method = 0
@@ -127,10 +134,53 @@ function writeHistoryZip (zip: AdmZip, zipFilePath: string) {
   compressedZip.writeZip(zipFilePath)
 }
 
-async function writeHistory (filePath: string, content: any) {
+function parseVersionTimestamp (entryName: string): number | null {
+  const match = entryName.match(/^(\d{4}-\d{2}-\d{2}) (\d{2})-(\d{2})-(\d{2})/)
+  if (!match) return null
+  const parsed = dayjs(`${match[1]} ${match[2]}:${match[3]}:${match[4]}`)
+  return parsed.isValid() ? parsed.valueOf() : null
+}
+
+async function pruneHistoryEntries (zip: AdmZip, limit: number) {
+  const retentionDays = Math.max(0, Number(config.get('doc-history.retention-days', 0)) || 0)
+  if (retentionDays > 0) {
+    const cutoff = Date.now() - retentionDays * 24 * 60 * 60 * 1000
+    zip.getEntries().slice().forEach(entry => {
+      if (entry.comment) return
+      const ts = parseVersionTimestamp(entry.entryName)
+      if (ts && ts < cutoff) {
+        zip.deleteFile(entry)
+      }
+    })
+  }
+
+  orderBy(zip.getEntries(), x => x.entryName, 'desc').slice(limit).forEach(entry => {
+    if (!entry.comment) {
+      zip.deleteFile(entry)
+    }
+  })
+
+  const maxStorageMb = Math.max(0, Number(config.get('doc-history.max-storage-mb', 0)) || 0)
+  if (maxStorageMb > 0) {
+    const maxBytes = maxStorageMb * 1024 * 1024
+    const sortedAsc = orderBy(zip.getEntries(), x => x.entryName, 'asc')
+    let totalBytes = sortedAsc.reduce((acc, entry) => acc + (entry.header?.size || 0), 0)
+    for (const entry of sortedAsc) {
+      if (totalBytes <= maxBytes) break
+      if (entry.comment) continue
+      totalBytes -= entry.header?.size || 0
+      zip.deleteFile(entry)
+    }
+  }
+}
+
+async function writeHistory (filePath: string, content: any, comment = '') {
   let limit = Math.min(10000, config.get('doc-history.number-limit', 500))
-  if (limit < 1) {
+  if (limit < 1 && !comment) {
     return
+  }
+  if (limit < 1) {
+    limit = 500
   }
 
   const historyFilePath = getHistoryFilePath(filePath)
@@ -151,21 +201,21 @@ async function writeHistory (filePath: string, content: any) {
   }
 
   const ext = isEncryptedMarkdownFile(filePath) ? ENCRYPTED_MARKDOWN_FILE_EXT : MARKDOWN_FILE_EXT
+  let entryName = dayjs().format('YYYY-MM-DD HH-mm-ss') + ext
+  if (zip.getEntry(entryName)) {
+    entryName = dayjs().format('YYYY-MM-DD HH-mm-ss-SSS') + ext
+  }
 
-  zip.addFile(dayjs().format('YYYY-MM-DD HH-mm-ss') + ext, content)
+  zip.addFile(entryName, Buffer.isBuffer(content) ? content : Buffer.from(String(content), 'utf-8'), comment || '')
 
   const entries = zip.getEntries()
   if (tooLarge) {
     limit = Math.min(limit, Math.floor(entries.length / 3 * 2))
   }
 
-  orderBy(entries, x => x.entryName, 'desc').slice(limit).forEach(entry => {
-    if (!entry.comment) {
-      zip.deleteFile(entry)
-    }
-  })
-
+  await pruneHistoryEntries(zip, limit)
   writeHistoryZip(zip, historyFilePath)
+  return entryName
 }
 
 async function moveHistory (oldPath: string, newPath: string) {
@@ -586,6 +636,83 @@ export async function commentHistoryVersion (repo: string, p: string, version: s
     entry.comment = msg
 
     writeHistoryZip(zip, historyFilePath)
+  }, p)
+}
+
+export async function createHistorySnapshot (repo: string, p: string, content?: string, note = '') {
+  if (readonly) throw new Error('Readonly')
+
+  return withRepo(repo, async (_, filePath) => {
+    const snapshotContent = typeof content === 'string'
+      ? content
+      : await fs.readFile(filePath, 'utf-8')
+    const comment = note.trim() || `Snapshot ${dayjs().format('HH:mm:ss')}`
+    const version = await writeHistory(filePath, snapshotContent, comment)
+    return { version, comment }
+  }, p)
+}
+
+export async function searchHistory (repo: string, p: string, keyword: string) {
+  const q = (keyword || '').trim().toLowerCase()
+  if (!q) {
+    return []
+  }
+
+  return withRepo(repo, async (_, filePath) => {
+    const historyFilePath = getHistoryFilePath(filePath)
+    if (!(await fs.pathExists(historyFilePath))) {
+      return []
+    }
+
+    const zip = readHistoryZip(historyFilePath)
+    const entries = orderBy(zip.getEntries(), x => x.entryName, 'desc')
+    const matches: Array<{ name: string; comment: string; snippet: string }> = []
+
+    for (const entry of entries) {
+      const text = entry.getData().toString('utf-8')
+      const idx = text.toLowerCase().indexOf(q)
+      if (idx !== -1 || (entry.comment || '').toLowerCase().includes(q)) {
+        const start = Math.max(0, idx - 30)
+        const snippet = idx !== -1
+          ? text.slice(start, Math.min(text.length, idx + q.length + 50)).replace(/\s+/g, ' ')
+          : entry.comment
+        matches.push({
+          name: entry.entryName,
+          comment: entry.comment || '',
+          snippet,
+        })
+      }
+    }
+
+    return matches
+  }, p)
+}
+
+export async function exportHistoryArchive (repo: string, p: string, version?: string) {
+  return withRepo(repo, async (_, filePath) => {
+    const historyFilePath = getHistoryFilePath(filePath)
+    if (!(await fs.pathExists(historyFilePath))) {
+      throw new Error('No history found for this document')
+    }
+
+    if (version) {
+      const zip = readHistoryZip(historyFilePath)
+      const entry = zip.getEntry(version)
+      if (!entry) {
+        throw new Error('History version not found')
+      }
+      return {
+        filename: `${path.basename(filePath, path.extname(filePath))}-${version.replace(/\s+/g, '_')}`,
+        contentType: 'text/markdown; charset=utf-8',
+        buffer: entry.getData(),
+      }
+    }
+
+    return {
+      filename: `${path.basename(filePath)}.history.zip`,
+      contentType: 'application/zip',
+      buffer: await fs.readFile(historyFilePath),
+    }
   }, p)
 }
 

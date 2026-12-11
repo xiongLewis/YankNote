@@ -33,7 +33,18 @@ describe('setting schema', () => {
     expect(schemaA.properties.theme.defaultValue).toBe('system')
     expect(schemaA.properties['terminal.font-size'].defaultValue).toBe(13)
     expect(schemaA.properties['terminal.font-family'].defaultValue).toBe('')
-    expect(schemaA.groups.map(group => group.value)).toEqual(['repos', 'appearance', 'editor', 'render', 'image', 'proxy'])
+    expect(schemaA.groups.map(group => group.value)).toEqual([
+      'repos',
+      'appearance',
+      'preview',
+      'editor',
+      'render',
+      'image',
+      'ai',
+      'terminal',
+      'proxy',
+      'community',
+    ])
 
     ;(schemaA.properties.theme as any).defaultValue = 'dark'
     expect(schemaB.properties.theme.defaultValue).toBe('system')

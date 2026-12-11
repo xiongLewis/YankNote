@@ -261,9 +261,10 @@ describe('DocHistory', () => {
     expect((wrapper.vm as any).content).toBe('decrypted history')
 
     mocks.purchased = false
+    mocks.modalInput.mockResolvedValueOnce('ce-note')
     await (wrapper.vm as any).markVersion((wrapper.vm as any).versions[0])
-    expect(mocks.toastShow).toHaveBeenCalledWith('warning', 'premium.need-purchase:Mark')
-    expect(mocks.showPremium).toHaveBeenCalled()
+    expect(mocks.commentHistoryVersion).toHaveBeenCalledWith(mocks.storeState.currentFile, '2024-01-04 03-04-05.encrypted.md', 'ce-note')
+    expect(mocks.showPremium).not.toHaveBeenCalled()
 
     mocks.decrypt.mockImplementationOnce(() => {
       throw new Error('bad password')
