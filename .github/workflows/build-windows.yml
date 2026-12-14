@@ -5,12 +5,14 @@ on:
     branches:
       - feature/community-edition
       - main
+      - develop
     tags:
       - 'v*'
   pull_request:
     branches:
       - feature/community-edition
       - main
+      - develop
   workflow_dispatch:
 
 jobs:
@@ -39,6 +41,10 @@ jobs:
           node-version: '22'
 
       - name: Install dependencies
+        shell: cmd
+        env:
+          PSModulePath: C:\Windows\System32\WindowsPowerShell\v1.0\Modules
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: yarn install
 
       - name: Rebuild native node-pty for Electron x64

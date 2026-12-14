@@ -51,10 +51,22 @@ Write-Host "Package manager: $pkgMgr"
 
 if (-not $SkipInstall) {
   Write-Host '[1/5] Installing dependencies...' -ForegroundColor Yellow
-  if ($pkgMgr -eq 'yarn') {
-    yarn install --frozen-lockfile
-  } else {
-    npm ci
+  $prevPSModulePath = $env:PSModulePath
+  try {
+    $env:PSModulePath = 'C:\Windows\System32\WindowsPowerShell\v1.0\Modules'
+    if ($pkgMgr -eq 'yarn') {
+      if (Test-Path 'yarn.lock') {
+        yarn install --frozen-lockfile
+      } else {
+        yarn install
+      }
+    } elseif (Test-Path 'package-lock.json') {
+      npm ci
+    } else {
+      npm install
+    }
+  } finally {
+    $env:PSModulePath = $prevPSModulePath
   }
 } else {
   Write-Host '[1/5] Skipping dependency installation.' -ForegroundColor DarkGray
