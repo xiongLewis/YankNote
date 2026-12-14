@@ -1,0 +1,2133 @@
+✓ src/renderer/services/__tests__/document.ts (28 tests) 146ms
+ ❯ src/main/server/__tests__/index.ts (97 tests | 15 failed | 1 skipped) 1368ms
+     ✓ registers the expected middleware stack without starting http when disabled  442ms
+     ✓ enforces bearer permissions and allow lists before route handlers 10ms
+     ✓ rejects untrusted origins before any handler: /api/file 3ms
+     ✓ rejects untrusted origins before any handler: /api/tree 3ms
+     ✓ rejects untrusted origins before any handler: /api/settings 3ms
+     ✓ rejects untrusted origins before any handler: /api/settings/js 3ms
+     ✓ rejects untrusted origins before any handler: /api/run 7ms
+     ✓ rejects untrusted origins before any handler: /api/attachment 3ms
+     ✓ rejects untrusted origins before any handler: /api/plugins 3ms
+     ✓ rejects untrusted origins before any handler: /api/extensions 11ms
+     ✓ rejects untrusted origins before any handler: /api/mcp 3ms
+     ✓ rejects untrusted origins before any handler: /api/future-route 3ms
+     ✓ checks source even for token-bearing requests 8ms
+     ✓ preserves same-origin bootstrap GET and trusted Electron protocol requests 12ms
+     ✓ accepts same-origin API requests without an address allowlist: {"host":"notes.example:3099","origin":"http://notes.example:3099"} 4ms
+     ✓ accepts same-origin API requests without an address allowlist: {"host":"notes.example","origin":"https://notes.example","referer":"https://notes.example/"} 2ms
+     ✓ accepts same-origin API requests without an address allowlist: {"host":"notes.example:443","referer":"https://notes.example/","sec-fetch-site":"same-origin"} 7ms
+     ✓ accepts same-origin API requests without an address allowlist: {"host":"192.168.2.20:3099","origin":"http://192.168.2.20:3099"} 2ms
+     ✓ accepts same-origin API requests without an address allowlist: {"host":"localhost:8066","origin":"http://localhost:8066"} 2ms
+     ✓ preserves root navigation and native MCP with arbitrary Host names 9ms
+     × guards the actual executable embed file including static and encoded aliases 11ms
+     ✓ guards executable embed filesystem identity aliases 12ms
+     × preserves distinct static files and fails closed if embed aliases cannot be classified 3ms
+     ✓ rejects non-JSON application/x-www-form-urlencoded before API handlers 5ms
+     ✓ rejects non-JSON multipart/form-data; boundary=test before API handlers 8ms
+     ✓ rejects non-JSON text/plain before API handlers 2ms
+     ✓ rejects hostile POST application/x-www-form-urlencoded before parser and any effects 2ms
+     ✓ rejects hostile POST multipart/form-data; boundary=test before parser and any effects 2ms
+     ✓ rejects hostile POST text/plain before parser and any effects 2ms
+     ✓ rejects hostile POST application/json before parser and any effects 3ms
+     ↓ real Chromium rejects external executable embeds and preserves same-origin frames/windows
+     ✓ redacts only the signing key from both admin settings formats without changing the cache 6ms
+     ✓ handles file read, write, delete, rename, copy, history, tree, and watch routes 25ms
+     ✓ wraps file route validation and conflict errors 159ms
+     ✓ serves and uploads attachments including ranges, URL paths, and absolute image fallback 26ms
+     × dispatches simple content routes for search, plantuml, run, convert, help, plugins, and premium 184ms
+       × serves a contained file: README.md 6ms
+       × serves a contained file: /README.md 7ms
+       × serves a contained file: nested/guide.png 33ms
+       × serves a contained file: /nested/guide.png 3ms
+       ✓ denies invalid paths without reading a file: "../README.md" 3ms
+       ✓ denies invalid paths without reading a file: "../guide.png" 5ms
+       ✓ denies invalid paths without reading a file: "../../secret" 15ms
+       ✓ denies invalid paths without reading a file: "../help-other/secret" 2ms
+       ✓ denies invalid paths without reading a file: "..\\secret" 2ms
+       ✓ denies invalid paths without reading a file: "C:/secret" 4ms
+       ✓ denies invalid paths without reading a file: "C:secret" 2ms
+       ✓ denies invalid paths without reading a file: "//server/share/secret" 14ms
+       ✓ denies invalid paths without reading a file: "" 3ms
+       ✓ denies invalid paths without reading a file: "/" 4ms
+       ✓ denies invalid paths without reading a file: undefined 5ms
+       ✓ denies invalid paths without reading a file: "README.md" 8ms
+       ✓ denies invalid paths without reading a file: "README.md\u0000" 3ms
+       ✓ checks Koa-parsed query input: %2e%2e%2fsecret 78ms
+       ✓ checks Koa-parsed query input: ..%2f..%2fsecret 8ms
+       ✓ checks Koa-parsed query input: ..%5csecret 6ms
+       ✓ checks Koa-parsed query input: duplicate 3ms
+       ✓ does not expose a failed read after path validation: ENOENT 3ms
+       ✓ does not expose a failed read after path validation: ENOTDIR 2ms
+       ✓ does not expose a failed read after path validation: EISDIR 4ms
+       ✓ does not expose a failed read after path validation: EACCES 4ms
+       × serves a contained file: README.md 5ms
+       × serves a contained file: /README.md 20ms
+       × serves a contained file: nested/guide.png 3ms
+       × serves a contained file: /nested/guide.png 6ms
+       ✓ denies invalid paths without reading a file: "../README.md" 6ms
+       ✓ denies invalid paths without reading a file: "../guide.png" 2ms
+       ✓ denies invalid paths without reading a file: "../../secret" 2ms
+       ✓ denies invalid paths without reading a file: "../help-other/secret" 4ms
+       ✓ denies invalid paths without reading a file: "..\\secret" 2ms
+       ✓ denies invalid paths without reading a file: "C:/secret" 2ms
+       ✓ denies invalid paths without reading a file: "C:secret" 2ms
+       ✓ denies invalid paths without reading a file: "//server/share/secret" 2ms
+       ✓ denies invalid paths without reading a file: "" 4ms
+       ✓ denies invalid paths without reading a file: "/" 2ms
+       ✓ denies invalid paths without reading a file: undefined 2ms
+       ✓ denies invalid paths without reading a file: "README.md" 2ms
+       ✓ denies invalid paths without reading a file: "README.md\u0000" 1ms
+       ✓ checks Koa-parsed query input: %2e%2e%2fsecret 2ms
+       ✓ checks Koa-parsed query input: ..%2f..%2fsecret 2ms
+       ✓ checks Koa-parsed query input: ..%5csecret 2ms
+       ✓ checks Koa-parsed query input: duplicate 2ms
+       ✓ does not expose a failed read after path validation: ENOENT 2ms
+       ✓ does not expose a failed read after path validation: ENOTDIR 1ms
+       ✓ does not expose a failed read after path validation: EISDIR 2ms
+       ✓ does not expose a failed read after path validation: EACCES 2ms
+     ✓ does not fall back to doc when path is present but invalid 2ms
+     × handles tmp files, user files, and recursive user directories 11ms
+     ✓ sanitizes settings for guests and triggers reload actions for admin updates 7ms
+     ✓ serves css, extension APIs, mcp, choose, rpc, proxy, and static files 15ms
+     ✓ does not kill pty objects that are not tracked by the server 2ms
+     × wraps attachment, private repo, custom css, and proxy error boundaries 6ms
+     ✓ covers attachment fallback edge cases and filesystem ranges 8ms
+     × serves help assets, settings bootstrap js, extension files, and proxy dispatchers 3ms
+     × falls back through static, theme, directory index, and missing files 3ms
+     ✓ starts websocket server and handles localhost and non-localhost socket branches 3ms
+     ✓ handles websocket pty lifecycle, input, resize, and process cleanup 5ms
+ ✓ src/renderer/components/__tests__/component-extra.ts (6 tests) 119ms
+stdout | src/main/__tests__/app.ts > main app entry > handles open-file, second-instance, and open-url branches
+tryOpenFile D:\a\YankNote\YankNote\argv-doc.md
+
+stdout | src/main/__tests__/app.ts > main app entry > handles open-file, second-instance, and open-url branches
+second-instance [ '/electron', 'yank-note://deep' ]
+second-instance [ '/electron', 'second.md' ]
+tryOpenFile D:\a\YankNote\YankNote\second.md
+
+stdout | src/main/__tests__/app.ts > main app entry > handles open-file, second-instance, and open-url branches
+tryOpenFile /tmp/folder
+
+stderr | src/main/__tests__/app.ts > main app entry > serves protocol requests and shows port errors via settings panel
+Error: listen EADDRINUSE
+    at D:/a/YankNote/YankNote/src/main/__tests__/app.ts:583:30
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+stderr | src/main/__tests__/app.ts > main app entry > exits when server setup throws and rethrows non-port server errors
+stdout | src/main/__tests__/app.ts > main app entry > covers deferred mac open-file and empty frame branches
+Error: listen failed
+tryOpenFile /tmp/deferred.md
+    at D:/a/YankNote/YankNote/src/main/__tests__/app.ts:676:43
+
+    at Proxy.assertThrows (file:///D:/a/YankNote/YankNote/node_modules/chai/index.js:2798:5)
+ ❯ src/main/__tests__/app.ts (12 tests | 1 failed) 71ms
+    at Proxy.methodWrapper (file:///D:/a/YankNote/YankNote/node_modules/chai/index.js:1700:25)
+     ✓ registers import-time actions and app lifecycle handlers 29ms
+    at Proxy.<anonymous> (file:///D:/a/YankNote/YankNote/node_modules/@vitest/expect/dist/index.js:1216:12)
+     ✓ exits immediately when single instance lock is unavailable 2ms
+    at Proxy.overwritingMethodWrapper (file:///D:/a/YankNote/YankNote/node_modules/chai/index.js:1750:33)
+     × ready event starts services, creates a window, tray, menus, and shortcuts 10ms
+    at Proxy.<anonymous> (file:///D:/a/YankNote/YankNote/node_modules/@vitest/expect/dist/index.js:1552:16)
+     ✓ enables the native title bar safe area on macOS 2ms
+    at Proxy.<anonymous> (file:///D:/a/YankNote/YankNote/node_modules/@vitest/expect/dist/index.js:1156:15)
+     ✓ restores, saves, hides, reloads, and quits through registered window actions 5ms
+    at Proxy.methodWrapper (file:///D:/a/YankNote/YankNote/node_modules/chai/index.js:1700:25)
+     ✓ covers alternate window restore and action branches 4ms
+    at D:/a/YankNote/YankNote/src/main/__tests__/app.ts:676:72
+     ✓ handles open-file, second-instance, and open-url branches 5ms
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+     ✓ serves protocol requests and shows port errors via settings panel 3ms
+
+     ✓ handles web-contents-created frame fixes and window-open allow list 2ms
+     ✓ handles unsaved-document cancellation and quit without an active window 2ms
+     ✓ exits when server setup throws and rethrows non-port server errors 3ms
+     ✓ covers deferred mac open-file and empty frame branches 2ms
+stderr | src/renderer/components/__tests__/basic-components.ts > Tabs > shows context menu, quick filter, action buttons, and cleans up hooks
+[Vue warn]: Vue received a Component that was made a reactive object. This can lead to unnecessary performance overhead and should be avoided by marking the component with `markRaw` or using `shallowRef` instead of `ref`. 
+Component that was made reactive:  { template: '<button class="custom-action">Custom</button>' } 
+  at <Tabs value="a" list= [
+  { key: 'b', label: 'Beta', fixed: true },
+  { key: 'a', label: 'Alpha', description: 'First' },
+  { key: 'c', label: 'Gamma', temporary: true }
+] hookContextMenu=fn<Mock>  ... > 
+  at <VTUROOT>
+
+ ✓ src/renderer/plugins/__tests__/plugin-entry-zero.ts (8 tests) 160ms
+ ✓ src/renderer/components/__tests__/basic-components.ts (17 tests) 123ms
+stderr | src/renderer/plugins/__tests__/markdown-extra-2.ts > markdown extra branch coverage > floating editor noops when unavailable and shows hints once available
+TypeError: editor.onKeyDown is not a function
+ ✓ src/renderer/plugins/__tests__/markdown-extra-2.ts (8 tests) 60ms
+    at D:/a/YankNote/YankNote/src/renderer/plugins/floating-editor.ts:747:14
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+ ✓ src/renderer/plugins/markdown-link/__tests__/index.ts (10 tests) 42ms
+ ✓ src/renderer/plugins/__tests__/status-bar-zero.ts (15 tests) 393ms
+ ✓ src/renderer/components/__tests__/component-extra-2.ts (5 tests) 149ms
+ ✓ src/renderer/support/__tests__/api.ts (14 tests) 24ms
+ ✓ src/renderer/services/__tests__/editor.ts (11 tests) 21ms
+ ✓ src/renderer/components/__tests__/KeyboardShortcuts.ts (12 tests) 164ms
+stderr | src/renderer/components/__tests__/zero-components.ts > ControlCenter > registers actions, renders schema buttons and custom controls, and taps file tabs
+[Vue warn]: Vue received a Component that was made a reactive object. This can lead to unnecessary performance overhead and should be avoided by marking the component with `markRaw` or using `shallowRef` instead of `ref`. 
+Component that was made reactive:  { setup: [Function: setup] } 
+  at <ControlCenter ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+ ✓ src/renderer/components/__tests__/zero-components.ts (7 tests) 71ms
+stdout | src/main/server/__tests__/file.ts > server file module > starts one watch worker process and stops matching watch streams
+start watch-worker process
+
+stdout | src/main/server/__tests__/file.ts > server file module > starts one watch worker process and stops matching watch streams
+stderr | src/main/server/__tests__/file.ts > server file module > starts one watch worker process and stops matching watch streams
+watchFile C:\Users\RUNNER~1\AppData\Local\Temp\yn-file-test-rkaUox\repo\c.md error Error: worker error
+watchFile 1 [
+    at D:/a/YankNote/YankNote/src/main/server/__tests__/file.ts:361:26
+  'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\yn-file-test-rkaUox\\repo\\a.md',
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+  'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\yn-file-test-rkaUox\\repo\\b.md'
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+] response close
+
+watchFile 1 [
+  'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\yn-file-test-rkaUox\\repo\\a.md',
+  'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\yn-file-test-rkaUox\\repo\\b.md'
+] stop
+
+stdout | src/main/server/__tests__/file.ts > server file module > starts one watch worker process and stops matching watch streams
+watchFile 2 C:\Users\RUNNER~1\AppData\Local\Temp\yn-file-test-rkaUox\repo\c.md stop
+
+stdout | src/main/server/__tests__/file.ts > server file module > starts one watch worker process and stops matching watch streams
+watchFile 2 C:\Users\RUNNER~1\AppData\Local\Temp\yn-file-test-rkaUox\repo\c.md response close
+watchFile 2 C:\Users\RUNNER~1\AppData\Local\Temp\yn-file-test-rkaUox\repo\c.md stop
+
+stdout | src/main/server/__tests__/file.ts > server file module > cleans watch streams on app quit, worker exit, and response errors
+stderr | src/main/server/__tests__/file.ts > server file module > cleans watch streams on app quit, worker exit, and response errors
+start watch-worker process
+watchFile 5 C:\Users\RUNNER~1\AppData\Local\Temp\yn-file-test-LFqnX2\repo\error.md error Error: stream failed
+    at D:/a/YankNote/YankNote/src/main/server/__tests__/file.ts:406:29
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+
+stdout | src/main/server/__tests__/file.ts > server file module > cleans watch streams on app quit, worker exit, and response errors
+watchFile 3 C:\Users\RUNNER~1\AppData\Local\Temp\yn-file-test-LFqnX2\repo\quit.md stop
+
+stdout | src/main/server/__tests__/file.ts > server file module > cleans watch streams on app quit, worker exit, and response errors
+watchFile 4 C:\Users\RUNNER~1\AppData\Local\Temp\yn-file-test-LFqnX2\repo\exit.md exit 9
+start watch-worker process
+
+stdout | src/main/server/__tests__/file.ts > server file module > cleans watch streams on app quit, worker exit, and response errors
+watchFile 5 C:\Users\RUNNER~1\AppData\Local\Temp\yn-file-test-LFqnX2\repo\error.md stop
+
+ ✓ src/main/server/__tests__/file.ts (15 tests) 255ms
+ ✓ src/renderer/plugins/__tests__/markdown-table.ts (11 tests) 48ms
+ ✓ src/renderer/plugins/__tests__/floating-editor.ts (12 tests) 57ms
+ ✓ src/renderer/plugins/__tests__/markdown-table-extra.ts (10 tests) 58ms
+ ✓ src/renderer/others/__tests__/extension.ts (8 tests) 23ms
+ ✓ src/renderer/services/__tests__/view.ts (15 tests) 50ms
+ ✓ src/renderer/__tests__/startup.ts (4 tests) 148ms
+ ✓ src/renderer/components/__tests__/ExtensionManager.ts (5 tests) 152ms
+stderr | src/renderer/plugins/__tests__/markdown-extra-3.ts > markdown plantuml extra component and export branches > plantuml image component uses placeholder, applies loaded style, and debounces source changes
+[Vue warn]: onMounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+ ✓ src/renderer/plugins/__tests__/markdown-extra-3.ts (4 tests) 66ms
+ ✓ src/renderer/plugins/__tests__/editor-paste.ts (10 tests) 390ms
+ ✓ src/renderer/plugins/__tests__/markdown-mind-map.ts (6 tests) 55ms
+ ✓ src/main/server/__tests__/request-body.ts (81 tests) 171ms
+ ✓ src/renderer/core/__tests__/keybinding.ts (11 tests) 292ms
+ ✓ src/renderer/components/__tests__/more-components.ts (4 tests) 202ms
+ ✓ src/renderer/plugins/__tests__/zero-render-plugins.ts (6 tests) 169ms
+ ✓ src/renderer/utils/__tests__/pure.ts (44 tests) 586ms
+ ✓ src/renderer/others/__tests__/premium.ts (10 tests) 247ms
+ ✓ src/renderer/components/__tests__/SearchPanel.ts (5 tests) 77ms
+ ✓ src/renderer/plugins/__tests__/small-zero-plugins.ts (7 tests) 191ms
+ ❯ src/main/__tests__/updater.ts (8 tests | 5 failed) 112ms
+     × initializes autoUpdater after app readiness and registers change-source action 85ms
+     ✓ public update checks reset ignore flag and respect automatic ignore setting 6ms
+     × update-available handler downloads, opens release notes, supports cancel and ignore 3ms
+     × progress, error, and downloaded handlers update the progress bar and install after confirmation 3ms
+     × download failure closes progress and shows non-cancel errors 3ms
+     × custom update provider resolves github and yank-note sources 3ms
+     ✓ disabled updater branches skip initialization and public checks 3ms
+     ✓ auto-updater is disabled by default in Community Edition 4ms
+stderr | src/main/server/__tests__/mcp.ts > MCP server request handling > handles transport errors and unknown tools
+[MCP] Request error: Error: transport failed
+    at Object.<anonymous> (D:/a/YankNote/YankNote/src/main/server/__tests__/mcp.ts:282:15)
+    at Object.Mock [as handleRequest] (file:///D:/a/YankNote/YankNote/node_modules/@vitest/spy/dist/index.js:332:34)
+    at handleMCPRequest (D:/a/YankNote/YankNote/src/main/server/mcp.ts:698:21)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at D:/a/YankNote/YankNote/src/main/server/__tests__/mcp.ts:287:5
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+ ❯ src/main/server/__tests__/mcp.ts (7 tests | 1 failed) 51ms
+     ✓ returns 403 when the MCP server is disabled 28ms
+     ✓ connects a stateless server and delegates the HTTP request to transport 3ms
+     ✓ lists built-in tools and frontend actions 2ms
+     ✓ executes frontend actions and returns action errors as MCP errors 1ms
+     × serves markdown docs, reloads the main window, and exports documents 9ms
+     ✓ gets config schema, fetches all configs, and opens the setting panel 2ms
+     ✓ handles transport errors and unknown tools 5ms
+ ✓ src/renderer/directives/__tests__/directives.ts (10 tests) 22ms
+ ✓ src/renderer/components/__tests__/DocHistory.ts (3 tests) 66ms
+ ✓ src/renderer/components/__tests__/Premium.ts (5 tests) 120ms
+ ✓ src/renderer/plugins/__tests__/image-hosting-picgo.ts (8 tests) 16ms
+ ✓ src/renderer/plugins/__tests__/markdown-macro.ts (10 tests) 88ms
+stderr | src/renderer/plugins/__tests__/markdown-code-run.ts > markdown-code-run plugin > run-code component renders no-runner output through click handler
+[Vue warn]: onBeforeUnmount is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | src/renderer/plugins/__tests__/markdown-code-run.ts > markdown-code-run plugin > run-code component appends html and plain runner output, then clears cached result
+[Vue warn]: onBeforeUnmount is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+ ✓ src/renderer/plugins/__tests__/markdown-code-run.ts (6 tests) 28ms
+
+stderr | src/renderer/plugins/__tests__/markdown-code-run.ts > markdown-code-run plugin > run-code component consumes readable streams and routes xterm runs with modifier-aware exit
+[Vue warn]: onBeforeUnmount is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | src/renderer/plugins/__tests__/markdown-code-run.ts > markdown-code-run plugin > run-code component truncates long output and reports non-abort errors
+[Vue warn]: onBeforeUnmount is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+ ✓ src/renderer/plugins/__tests__/custom-keybindings.ts (8 tests) 17ms
+ ✓ src/renderer/plugins/__tests__/image-localization.ts (7 tests) 18ms
+stderr | src/renderer/services/__tests__/export.ts
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+
+ ✓ src/renderer/services/__tests__/export.ts (7 tests) 140ms
+stdout | src/renderer/components/__tests__/Setting.ts > Setting > warns for invalid repository rows and validation errors
+json-editor [ { path: 'root.repoPath', message: 'Bad path' } ]
+
+ ✓ src/renderer/components/__tests__/Setting.ts (4 tests) 78ms
+ ✓ src/renderer/components/__tests__/TreeNode.ts (3 tests) 64ms
+ ✓ src/renderer/plugins/__tests__/copy-content.ts (8 tests) 15ms
+ ✓ src/renderer/others/__tests__/indexer-worker-extra.ts (3 tests) 553ms
+     ✓ worker channel routes only matching host messages and outbound payloads  325ms
+ ✓ src/renderer/components/__tests__/FileTabs.ts (3 tests) 40ms
+ ✓ src/renderer/components/__tests__/Xterm.ts (6 tests) 37ms
+ ✓ src/renderer/utils/__tests__/index.ts (10 tests) 31ms
+ ✓ src/renderer/plugins/__tests__/markdown-container.ts (9 tests) 36ms
+ ✓ src/renderer/plugins/__tests__/view-image-context-menus.ts (6 tests) 17ms
+ ✓ src/renderer/plugins/__tests__/share-preview.ts (8 tests) 16ms
+ ✓ src/renderer/services/__tests__/setting.ts (8 tests) 324ms
+   ✓ builds defaults and transforms init settings at import time  304ms
+ ✓ src/renderer/plugins/__tests__/status-bar-repository-switch.ts (10 tests) 14ms
+ ✓ src/renderer/plugins/__tests__/editor-path-completion.ts (6 tests) 13ms
+ ✓ src/renderer/plugins/__tests__/editor-markdown.ts (5 tests) 10ms
+ ✓ src/renderer/services/__tests__/base.ts (8 tests) 14ms
+ ✓ src/renderer/plugins/__tests__/editor-attachment.ts (5 tests) 11ms
+ ✓ src/renderer/plugins/get-started/__tests__/GetStarted.ts (6 tests) 59ms
+ ✓ src/renderer/plugins/__tests__/markdown-mind-map-extra.ts (2 tests) 44ms
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/settings undefined
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/settings { method: 'POST', body: '{"shell":"zsh"}' }
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/tree undefined
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/history/list undefined
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/history/content?version=v1 undefined
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/mark { method: 'POST' }
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/repositories undefined
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/help?path=Reveal-js.md undefined
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/help?path=Markmap.md undefined
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/help?path=_FRAGMENT.md undefined
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/file?path=Project.luckysheet undefined
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/file?path=Drawio.drawio undefined
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/file { method: 'POST' }
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/extensions undefined
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /extensions/pkg/package.json undefined
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api text > /extensions/pkg/README.md undefined
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/help?doc=CACHED.md undefined
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/help?doc=CACHED.md undefined
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/help undefined
+
+stdout | src/renderer/others/__tests__/demo.ts > demo mode bootstrap > installs fake demo fetch handlers and local window opener
+mock api json > /api/unknown undefined
+
+ ✓ src/renderer/others/__tests__/demo.ts (3 tests) 49ms
+ ✓ src/renderer/plugins/__tests__/file-tree-functions.ts (4 tests) 74ms
+ ✓ src/renderer/plugins/view-links/__tests__/component.ts (5 tests) 73ms
+ ✓ src/renderer/others/__tests__/indexer-worker.ts (2 tests) 372ms
+     ✓ initializes worker context and starts repo watch with indexed content flow  367ms
+ ✓ src/renderer/plugins/__tests__/editor-md-list.ts (7 tests) 11ms
+ ✓ src/main/server/__tests__/plantuml.ts (5 tests) 114ms
+stderr | src/main/__tests__/shortcut.ts > main shortcut module > registers shortcuts, reports failed registrations, and refreshes menus
+stdout | src/main/__tests__/shortcut.ts > main shortcut module > registers shortcuts, reports failed registrations, and refreshes menus
+Error: Failed to register shortcut
+register shortcut Ctrl+K show-main-window
+    at D:/a/YankNote/YankNote/src/main/shortcut.ts:62:15
+register shortcut Ctrl+B open-in-browser
+    at Array.forEach (<anonymous>)
+
+    at registerShortcut (D:/a/YankNote/YankNote/src/main/shortcut.ts:52:52)
+stdout | src/main/__tests__/shortcut.ts > main shortcut module > reload action re-registers shortcuts only when keybindings changed
+    at D:/a/YankNote/YankNote/src/main/__tests__/shortcut.ts:141:5
+register shortcut Ctrl+K show-main-window
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+reload keybindings
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+register shortcut Ctrl+K show-main-window
+
+reload keybindings
+register shortcut Ctrl+K show-main-window
+
+ ✓ src/main/__tests__/shortcut.ts (8 tests) 90ms
+stdout | src/main/__tests__/extension.ts > main extension module > installs extension archives through proxy dispatcher and skips unsafe entries
+[extension] install author/plugin https://example.com/plugin.tgz
+
+stdout | src/main/__tests__/extension.ts > main extension module > installs extension archives through proxy dispatcher and skips unsafe entries
+[extension] invalid file name package/../escape.txt
+
+stdout | src/main/__tests__/extension.ts > main extension module > rejects concurrent installs and aborts the active request signal
+[extension] install author/plugin https://example.com/plugin.tgz
+
+ ✓ src/renderer/plugins/__tests__/markdown-code-highlight.ts (4 tests) 44ms
+stdout | src/main/__tests__/extension.ts > main extension module > rejects concurrent installs and aborts the active request signal
+[extension] install other/plugin https://example.com/other.tgz
+
+stdout | src/main/__tests__/extension.ts > main extension module > rejects concurrent installs and aborts the active request signal
+[extension] abort installation
+
+stdout | src/main/__tests__/extension.ts > main extension module > cleans temp install directory after request or extraction failure
+[extension] install author/plugin https://example.com/plugin.tgz
+
+ ✓ src/main/__tests__/extension.ts (6 tests) 165ms
+ ✓ src/renderer/plugins/__tests__/history-stack.ts (6 tests) 10ms
+ ✓ src/renderer/plugins/__tests__/mcp-export.ts (5 tests) 29ms
+ ✓ src/renderer/components/__tests__/Layout.ts (6 tests) 54ms
+ ✓ src/renderer/components/__tests__/DefaultPreviewerRender.ts (3 tests) 53ms
+ ✓ src/renderer/plugins/__tests__/switch-todo.ts (7 tests) 16ms
+ ✓ src/renderer/components/__tests__/Editor.ts (3 tests) 44ms
+ ❯ src/renderer/services/__tests__/indexer.ts (5 tests | 1 failed) 27ms
+   × constructs worker rpc channels and exposes document manager 5ms
+   ✓ routes worker channel messages by direction and message shape 2ms
+   ✓ cleans current and unused repositories 1ms
+   ✓ watches current repo only when indexing is enabled and rebuilds by cleaning first 1ms
+   ✓ updates index status and imports scripts unless disabled by runtime flags 0ms
+ ✓ src/renderer/plugins/__tests__/drop-to-open-file.ts (6 tests) 22ms
+ ✓ src/main/__tests__/helper.ts (75 tests) 96ms
+ ✓ src/renderer/plugins/__tests__/external-file-readonly.ts (4 tests) 14ms
+ ✓ src/renderer/plugins/markdown-link/__tests__/lib.ts (9 tests) 12ms
+ ✓ src/renderer/__tests__/Main.ts (2 tests) 72ms
+ ✓ src/renderer/components/__tests__/ExportPanel.ts (5 tests) 81ms
+ ✓ src/renderer/services/__tests__/theme.ts (6 tests) 36ms
+ ✓ src/main/__tests__/menus.ts (3 tests) 21ms
+ ✓ src/renderer/services/__tests__/workbench.ts (5 tests) 10ms
+ ✓ src/renderer/plugins/__tests__/markdown-toc.ts (8 tests) 25ms
+ ✓ src/renderer/plugins/__tests__/markdown-applet.ts (5 tests) 37ms
+ ✓ src/renderer/utils/__tests__/path.ts (32 tests) 10ms
+ ✓ src/renderer/support/ui/__tests__/installers.ts (3 tests) 428ms
+ ✓ src/renderer/plugins/__tests__/watch-file-refresh.ts (5 tests) 12ms
+ ✓ src/renderer/plugins/__tests__/media-player.ts (4 tests) 27ms
+ ✓ src/main/__tests__/wsl.ts (14 tests) 9ms
+ ✓ src/renderer/plugins/__tests__/more-zero-plugins.ts (3 tests) 32ms
+stdout | src/renderer/plugins/__tests__/markdown-plantuml.ts > markdown-plantuml plugin > inlines plantuml image source during html export and ignores failed fetches
+Error: offline
+    at D:/a/YankNote/YankNote/src/renderer/plugins/__tests__/markdown-plantuml.ts:125:45
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+ ✓ src/renderer/plugins/__tests__/markdown-plantuml.ts (5 tests) 35ms
+ ✓ src/renderer/plugins/__tests__/editor-md-syntax.ts (4 tests) 12ms
+ ✓ src/renderer/components/__tests__/FindInPreview.ts (2 tests) 56ms
+ ✓ src/main/server/__tests__/premium.ts (5 tests) 22ms
+ ✓ src/main/server/__tests__/request-origin.ts (45 tests) 10ms
+ ✓ src/renderer/plugins/__tests__/custom-styles.ts (4 tests) 16ms
+ ✓ src/main/__tests__/proxy-dispatcher.ts (4 tests) 54ms
+ ✓ src/share/__tests__/misc.ts (17 tests) 8ms
+ ✓ src/renderer/plugins/__tests__/markdown-render-vnode.ts (6 tests) 19ms
+ ✓ src/renderer/services/__tests__/routines.ts (6 tests) 120ms
+ ✓ src/renderer/plugins/__tests__/emoji.ts (3 tests) 9ms
+ ✓ src/renderer/support/__tests__/embed.ts (6 tests) 34ms
+ ✓ src/renderer/components/__tests__/MonacoEditor.ts (3 tests) 28ms
+ ✓ src/renderer/components/__tests__/ActionBar.ts (3 tests) 42ms
+ ✓ src/renderer/plugins/__tests__/image-viewer.ts (4 tests) 29ms
+ ✓ src/renderer/plugins/__tests__/editor-folding.ts (5 tests) 12ms
+ ✓ src/renderer/plugins/__tests__/code-runners.ts (4 tests) 23ms
+ ✓ src/renderer/plugins/__tests__/markdown-footnote.ts (6 tests) 26ms
+ ✓ src/renderer/plugins/view-links/__tests__/index.ts (4 tests) 11ms
+ ✓ src/renderer/components/__tests__/QuickOpen.ts (2 tests) 52ms
+ ✓ src/renderer/support/__tests__/store.ts (5 tests) 384ms
+   ✓ initializes state from storage and ignores invalid current file records  372ms
+ ✓ src/renderer/plugins/__tests__/markdown-html.ts (8 tests) 29ms
+ ✓ src/renderer/plugins/__tests__/insert-table.ts (4 tests) 8ms
+stdout | src/main/server/__tests__/run.ts > server run module > writes template code to a temporary file and removes matching files after output closes
+execCmd process closed
+
+ ❯ src/main/server/__tests__/run.ts (4 tests | 1 failed) 36ms
+     ✓ executes array commands with code appended and a normalized non-Windows environment 21ms
+     × writes template code to a temporary file and removes matching files after output closes 9ms
+     ✓ returns process error messages instead of throwing 2ms
+     ✓ uses wsl.exe for array commands on Windows when configured 2ms
+ ✓ src/share/i18n/__tests__/index.ts (17 tests) 9ms
+ ✓ src/renderer/plugins/__tests__/markdown-katex.ts (3 tests) 18ms
+ ✓ src/renderer/support/__tests__/env.ts (3 tests) 11ms
+ ✓ src/renderer/components/__tests__/ContentRightSide.ts (2 tests) 48ms
+ ✓ src/renderer/plugins/__tests__/history-stack-extra.ts (4 tests) 9ms
+stderr | src/renderer/core/__tests__/hook.ts > hook usage 9
+triggerHook Error: test
+    at fn1 (D:/a/YankNote/YankNote/src/renderer/core/__tests__/hook.ts:110:29)
+    at Module.triggerHook (D:/a/YankNote/YankNote/src/renderer/core/hook.ts:60:9)
+    at D:/a/YankNote/YankNote/src/renderer/core/__tests__/hook.ts:114:14
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+
+stderr | src/renderer/core/__tests__/hook.ts > hook usage 9
+triggerHook Error: test
+    at fn2 (D:/a/YankNote/YankNote/src/renderer/core/__tests__/hook.ts:111:36)
+    at Module.triggerHook (D:/a/YankNote/YankNote/src/renderer/core/hook.ts:55:19)
+    at D:/a/YankNote/YankNote/src/renderer/core/__tests__/hook.ts:115:14
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+ ✓ src/renderer/core/__tests__/hook.ts (10 tests) 12ms
+ ✓ src/renderer/context/__tests__/index.ts (1 test) 32ms
+ ✓ src/renderer/services/__tests__/tree.ts (7 tests) 9ms
+ ✓ src/renderer/support/__tests__/window-state.ts (3 tests) 27ms
+stderr | src/main/server/__tests__/watch-worker.ts > main server watch-worker module > handles ready, error, stop, and disconnect events
+stdout | src/main/server/__tests__/watch-worker.ts > main server watch-worker module > initializes chokidar with regex ignored option and enqueues markdown content
+watch process 8 > /repo error Error: watch failed
+watch process 7 > /repo init
+    at D:/a/YankNote/YankNote/src/main/server/__tests__/watch-worker.ts:138:19
+
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+stdout | src/main/server/__tests__/watch-worker.ts > main server watch-worker module > handles ready, error, stop, and disconnect events
+
+watch process 8 > /repo init
+
+stdout | src/main/server/__tests__/watch-worker.ts > main server watch-worker module > handles ready, error, stop, and disconnect events
+watch process 8 > /repo stop
+Parent process exited, shutting down...
+
+ ❯ src/main/server/__tests__/watch-worker.ts (2 tests | 1 failed) 82ms
+     × initializes chokidar with regex ignored option and enqueues markdown content 68ms
+     ✓ handles ready, error, stop, and disconnect events 12ms
+ ✓ src/renderer/services/__tests__/i18n.ts (7 tests) 93ms
+ ✓ src/renderer/services/__tests__/layout.ts (9 tests) 8ms
+ ✓ src/renderer/others/__tests__/google-analytics.ts (5 tests) 9ms
+ ✓ src/main/server/__tests__/config-migration.ts (2 tests) 28ms
+ ✓ src/main/server/__tests__/search.ts (3 tests) 39ms
+ ✓ src/renderer/plugins/__tests__/markdown-katex-extra.ts (4 tests) 12ms
+ ✓ src/renderer/components/__tests__/Outline.ts (2 tests) 55ms
+ ✓ src/renderer/plugins/__tests__/editor-restore-state.ts (2 tests) 11ms
+ ✓ src/renderer/services/__tests__/markdown.ts (5 tests) 94ms
+ ✓ src/renderer/others/__tests__/db.ts (5 tests) 270ms
+ ✓ src/renderer/components/__tests__/Filter.ts (2 tests) 35ms
+ ✓ src/main/__tests__/mcp-export.ts (2 tests) 22ms
+ ✓ src/renderer/plugins/__tests__/mcp-server.ts (6 tests) 19ms
+AggregateError: 
+    at internalConnectMultiple (node:net:1135:18)
+    at afterConnectMultiple (node:net:1716:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED ::1:3000
+        at createConnectionError (node:net:1679:14)
+        at afterConnectMultiple (node:net:1709:16) {
+      errno: -4078,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3000
+    },
+    Error: connect ECONNREFUSED 127.0.0.1:3000
+        at createConnectionError (node:net:1679:14)
+        at afterConnectMultiple (node:net:1709:16) {
+      errno: -4078,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3000
+    }
+  ]
+}
+DOMException [NetworkError]: Failed to execute "fetch()" on "Window" with URL "http://localhost:3000/api/community/preview-css?file=%2Fthemes%2Fmy-preview.css&dir=%2Fthemes&t=1797236202403": 
+    at Fetch.onError (file:///D:/a/YankNote/YankNote/node_modules/happy-dom/lib/fetch/Fetch.js:540:21)
+    at ClientRequest.emit (node:events:519:28)
+    at emitErrorEvent (node:_http_client:108:11)
+    at Socket.socketErrorListener (node:_http_client:575:5)
+    at Socket.emit (node:events:519:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+AggregateError: 
+    at internalConnectMultiple (node:net:1135:18)
+    at afterConnectMultiple (node:net:1716:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED ::1:3000
+        at createConnectionError (node:net:1679:14)
+        at afterConnectMultiple (node:net:1709:16) {
+      errno: -4078,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3000
+    },
+    Error: connect ECONNREFUSED 127.0.0.1:3000
+        at createConnectionError (node:net:1679:14)
+        at afterConnectMultiple (node:net:1709:16) {
+      errno: -4078,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3000
+    }
+  ]
+}
+DOMException [NetworkError]: Failed to execute "fetch()" on "Window" with URL "http://localhost:3000/api/community/preview-css?file=%2Fthemes%2Fmy-preview.css&dir=%2Fthemes&t=1797236202460": 
+    at Fetch.onError (file:///D:/a/YankNote/YankNote/node_modules/happy-dom/lib/fetch/Fetch.js:540:21)
+    at ClientRequest.emit (node:events:519:28)
+    at emitErrorEvent (node:_http_client:108:11)
+    at Socket.socketErrorListener (node:_http_client:575:5)
+    at Socket.emit (node:events:519:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+stdout | src/main/server/__tests__/convert.ts > server convert module > spawns pandoc with the expected arguments and returns the generated file
+\app\bin\linux-pandoc-2.14.2 [
+  '--self-contained',
+  '--lua-filter',
+  '\\app\\resources\\pandoc-filter.lua',
+  '--resource-path',
+  '/repo/assets',
+  '-f',
+  'markdown',
+  '-o',
+  '/tmp/yn_convert_1777680000000.docx',
+  '--reference-doc',
+  '\\user\\reference.docx'
+]
+
+stdout | src/main/server/__tests__/convert.ts > server convert module > rejects with pandoc stderr when the process exits non-zero
+\app\bin\linux-pandoc-2.14.2 [
+  '--self-contained',
+  '--lua-filter',
+  '\\app\\resources\\pandoc-filter.lua',
+  '--resource-path',
+  '/repo',
+  '-f',
+  'markdown',
+  '-o',
+  '/tmp/yn_convert_1777680000000.html',
+  '--reference-doc',
+  '\\user\\reference.docx'
+]
+
+stdout | src/main/server/__tests__/convert.ts > server convert module > rejects when spawn emits an error
+\app\bin\linux-pandoc-2.14.2 [
+  '--self-contained',
+  '--lua-filter',
+  '\\app\\resources\\pandoc-filter.lua',
+  '--resource-path',
+  '/repo',
+  '-f',
+  'markdown',
+  '-o',
+  '/tmp/yn_convert_1777680000000.html',
+  '--reference-doc',
+  '\\user\\reference.docx'
+]
+
+ ❯ src/main/server/__tests__/convert.ts (3 tests | 1 failed) 31ms
+     × spawns pandoc with the expected arguments and returns the generated file 23ms
+     ✓ rejects with pandoc stderr when the process exits non-zero 3ms
+     ✓ rejects when spawn emits an error 2ms
+ ✓ src/main/__tests__/jwt.ts (13 tests) 15ms
+ ✓ src/renderer/plugins/__tests__/preview-theme.ts (3 tests) 126ms
+ ✓ src/renderer/others/__tests__/setting-schema.ts (4 tests) 276ms
+ ✓ src/renderer/components/__tests__/TitleBarTabs.ts (2 tests) 34ms
+stdout | src/renderer/others/__tests__/find-in-preview.ts > BrowserFindInPreview > counts plain-text matches with case sensitivity and navigates browser find
+BrowserFindInContent: Searching for pattern alpha index 1
+BrowserFindInContent: Searching for pattern Alpha index 0
+
+stdout | src/renderer/others/__tests__/find-in-preview.ts > BrowserFindInPreview > escapes non-regex patterns and keeps current index on failed plain search
+BrowserFindInContent: Searching for pattern a.b index 1
+
+stdout | src/renderer/others/__tests__/find-in-preview.ts > BrowserFindInPreview > uses concrete regex matches while moving through results
+BrowserFindInContent: Searching for pattern item-22 index 1
+BrowserFindInContent: Searching for pattern item-1 index 0
+
+stdout | src/renderer/others/__tests__/find-in-preview.ts > BrowserFindInPreview > short-circuits empty searches and reports max-count/time limits
+BrowserFindInContent: Searching for pattern  index 1
+
+ ✓ src/renderer/others/__tests__/find-in-preview.ts (4 tests) 13ms
+ ✓ src/renderer/plugins/markdown-wiki-links/__tests__/lib.ts (8 tests) 8ms
+ ✓ src/renderer/core/__tests__/action.ts (5 tests) 256ms
+stderr | src/main/server/__tests__/secrets-and-ai.ts > local encrypted secrets and Community AI provider adapter > builds OpenAI-compatible and Gemini requests and parses streaming deltas
+Error: C:\Users\runneradmin\yank-note-ce\config.json: ENOENT: no such file or directory, open 'C:\Users\runneradmin\yank-note-ce\config.json'
+ ✓ src/main/server/__tests__/secrets-and-ai.ts (2 tests) 184ms
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at Proxy.readFileSync (D:\a\YankNote\YankNote\node_modules\jsonfile\index.js:50:22)
+    at readJson (D:/a/YankNote/YankNote/src/main/config.ts:26:23)
+    at getAll (D:/a/YankNote/YankNote/src/main/config.ts:47:13)
+    at Object.get (D:/a/YankNote/YankNote/src/main/config.ts:66:18)
+    at resolveAIConfig (D:/a/YankNote/YankNote/src/main/server/community-ai.ts:81:73)
+    at D:/a/YankNote/YankNote/src/main/server/__tests__/secrets-and-ai.ts:46:23
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26 {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\runneradmin\\yank-note-ce\\config.json'
+}
+
+stderr | src/main/__tests__/startup.ts > main startup module > ensures user directories and refreshes built-in styles
+ ✓ src/main/__tests__/startup.ts (2 tests) 25ms
+Failed to upgrade config schema: Error: [vitest] No "readJSONSync" export is defined on the "fs-extra" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+    at VitestMocker.createError (file:///D:/a/YankNote/YankNote/node_modules/vitest/dist/chunks/startVitestModuleRunner.DB-7oCpn.js:62:17)
+    at Object.get (file:///D:/a/YankNote/YankNote/node_modules/vitest/dist/chunks/startVitestModuleRunner.DB-7oCpn.js:327:16)
+    at ensureConfigSchemaUpgrade (D:/a/YankNote/YankNote/src/main/server/config-migration.ts:113:20)
+    at __vite_ssr_export_default__ (D:/a/YankNote/YankNote/src/main/startup.ts:46:3)
+    at D:/a/YankNote/YankNote/src/main/__tests__/startup.ts:57:5
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  codeFrame: 'vi.mock(import("fs-extra"), async (importOriginal) => {\n' +
+    '  const actual = await importOriginal()\n' +
+    '  return {\n' +
+    '    ...actual,\n' +
+    '    // your mocked methods\n' +
+    '  }\n' +
+    '})'
+}
+
+stderr | src/main/__tests__/startup.ts > main startup module > creates example plugin and pandoc reference when missing
+Failed to upgrade config schema: Error: [vitest] No "readJSONSync" export is defined on the "fs-extra" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+    at VitestMocker.createError (file:///D:/a/YankNote/YankNote/node_modules/vitest/dist/chunks/startVitestModuleRunner.DB-7oCpn.js:62:17)
+    at Object.get (file:///D:/a/YankNote/YankNote/node_modules/vitest/dist/chunks/startVitestModuleRunner.DB-7oCpn.js:327:16)
+    at ensureConfigSchemaUpgrade (D:/a/YankNote/YankNote/src/main/server/config-migration.ts:113:20)
+    at __vite_ssr_export_default__ (D:/a/YankNote/YankNote/src/main/startup.ts:46:3)
+    at D:/a/YankNote/YankNote/src/main/__tests__/startup.ts:81:5
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  codeFrame: 'vi.mock(import("fs-extra"), async (importOriginal) => {\n' +
+    '  const actual = await importOriginal()\n' +
+    '  return {\n' +
+    '    ...actual,\n' +
+    '    // your mocked methods\n' +
+    '  }\n' +
+    '})'
+}
+
+ ✓ src/renderer/support/__tests__/jsonrpc.ts (3 tests) 27ms
+ ✓ src/renderer/services/__tests__/renderer.ts (7 tests) 10ms
+ ✓ src/renderer/plugins/__tests__/markdown-task-list.ts (3 tests) 19ms
+ ✓ src/renderer/plugins/__tests__/markdown-plantuml-extra.ts (3 tests) 21ms
+ ✓ src/renderer/components/__tests__/TitleBar.ts (1 test) 30ms
+ ✓ src/renderer/plugins/__tests__/markdown-imsize.ts (7 tests) 16ms
+ ✓ src/renderer/components/__tests__/StatusBarMenu.ts (2 tests) 45ms
+ ✓ src/renderer/core/__tests__/ioc.ts (1 test) 5ms
+ ✓ src/renderer/plugins/__tests__/editor-words.ts (3 tests) 11ms
+ ✓ src/main/__tests__/config.ts (4 tests) 87ms
+ ✓ src/renderer/plugins/__tests__/markdown-heading-number.ts (5 tests) 16ms
+ ✓ src/renderer/components/__tests__/ContextMenu.ts (3 tests) 49ms
+ ✓ src/renderer/components/__tests__/QuickFilter.ts (3 tests) 58ms
+ ✓ src/main/server/__tests__/repository.ts (5 tests) 20ms
+ ✓ src/share/__tests__/community.ts (3 tests) 8ms
+stdout | src/main/__tests__/proxy.ts > main proxy module > initializes command-line proxy switches only for enabled host:port proxy
+use proxy: true
+proxy server: 127.0.0.1:7890
+proxy pac-url: http://pac.test/proxy.pac
+proxy bypass-list: <local>;example.com
+use proxy: false
+
+stdout | src/main/__tests__/proxy.ts > main proxy module > registered reload action switches between configured proxy and system proxy
+reload proxy true
+reload proxy false
+
+ ✓ src/main/__tests__/proxy.ts (2 tests) 15ms
+ ✓ src/main/__tests__/shell.ts (4 tests) 17ms
+ ✓ src/main/__tests__/envs.ts (4 tests) 63ms
+ ✓ src/renderer/core/__tests__/plugin.ts (7 tests) 7ms
+ ✓ src/renderer/services/__tests__/repo.ts (6 tests) 8ms
+ ✓ src/main/__tests__/protocol.ts (3 tests) 57ms
+stderr | src/renderer/others/__tests__/themes.ts > community offline editor themes > resolves system preference and registers custom Monaco theme JSON safely
+Invalid custom Monaco theme JSON: SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at registerAllCommunityMonacoThemes (D:/a/YankNote/YankNote/src/renderer/others/themes.ts:409:27)
+    at D:/a/YankNote/YankNote/src/renderer/others/__tests__/themes.ts:59:25
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///D:/a/YankNote/YankNote/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+
+ ✓ src/renderer/others/__tests__/themes.ts (2 tests) 9ms
+ ✓ src/renderer/plugins/markdown-front-matter/__tests__/lib.ts (4 tests) 7ms
+ ✓ src/main/__tests__/jsonrpc.ts (4 tests) 8ms
+ ✓ src/main/__tests__/i18n.ts (4 tests) 17ms
+ ✓ src/renderer/support/__tests__/ga.ts (2 tests) 29ms
+ ✓ src/renderer/plugins/insert-table/__tests__/InsertTable.ts (3 tests) 51ms
+ ✓ src/main/__tests__/action.ts (6 tests) 7ms
+ ✓ src/renderer/plugins/markdown-hashtags/__tests__/lib.ts (4 tests) 6ms
+ ✓ src/share/__tests__/keybinding.ts (3 tests) 4ms
+ ✓ src/main/__tests__/url.ts (3 tests) 29ms
+ ✓ src/renderer/__tests__/index.ts (1 test) 16ms
+ ✓ src/renderer/plugins/markdown-wiki-links/__tests__/worker-indexer.ts (2 tests) 14ms
+ ✓ src/renderer/plugins/markdown-hashtags/__tests__/worker-indexer.ts (2 tests) 15ms
+ ✓ src/renderer/services/__tests__/runner.ts (3 tests) 6ms
+ ✓ src/renderer/others/__tests__/fuzzy-match.ts (5 tests) 5ms
+ ✓ src/renderer/utils/__tests__/composable.ts (3 tests) 9ms
+ ✓ src/renderer/plugins/__tests__/window-always-on-top.ts (1 test) 5ms
+ ✓ src/renderer/context/__tests__/lib.ts (2 tests) 655ms
+     ✓ initializes dayjs locale and updates it when language changes  649ms
+ ✓ src/renderer/utils/__tests__/storage.ts (5 tests) 6ms
+ ✓ src/renderer/utils/__tests__/crypto.ts (5 tests) 9ms
+ ✓ src/renderer/others/__tests__/file-extensions.ts (3 tests) 4ms
+ ✓ src/renderer/plugins/markdown-link/__tests__/worker-indexer.ts (1 test) 14ms
+ ✓ src/renderer/plugins/get-started/__tests__/index.ts (1 test) 18ms
+ ✓ src/renderer/others/__tests__/monaco-latex.ts (1 test) 8ms
+ ✓ src/renderer/services/__tests__/status-bar.ts (2 tests) 4ms
+ ✓ src/renderer/plugins/markdown-front-matter/__tests__/worker-indexer.ts (1 test) 40ms
+ ✓ src/renderer/embed/__tests__/index.ts (1 test) 8ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 26 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/main/__tests__/app.ts > main app entry > ready event starts services, creates a window, tray, menus, and shortcuts
+AssertionError: expected 'D:\a\YankNote\YankNote\src\main\asset…' to contain '/assets/icon.png'
+
+Expected: "/assets/icon.png"
+Received: "D:\a\YankNote\YankNote\src\main\assets\icon.png"
+
+ ❯ src/main/__tests__/app.ts:445:30
+    443|     })
+    444|     expect(win.options.frame).toBeUndefined()
+    445|     expect(win.options.icon).toContain('/assets/icon.png')
+       |                              ^
+    446|     expect(win.setMenu).toHaveBeenCalledWith(null)
+    447|     expect(win.loadURL).toHaveBeenCalledWith('url:scheme:4555:8066')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/26]⎯
+
+ FAIL  src/main/__tests__/updater.ts > main updater module > initializes autoUpdater after app readiness and registers change-source action
+AssertionError: expected "vi.fn()" to be called with arguments: [ ObjectContaining{…} ]
+
+Number of calls: 0
+
+ ❯ src/main/__tests__/updater.ts:170:42
+    168|     await flushReady()
+    169|
+    170|     expect(mocks.autoUpdater.setFeedURL).toHaveBeenCalledWith(expect.o…
+       |                                          ^
+    171|       provider: 'custom',
+    172|       owner: 'purocean',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/26]⎯
+
+ FAIL  src/main/__tests__/updater.ts > main updater module > update-available handler downloads, opens release notes, supports cancel and ignore
+TypeError: mocks.onHandlers.update-available is not a function
+ ❯ src/main/__tests__/updater.ts:212:46
+    210|
+    211|     mocks.dialogShowMessageBox.mockResolvedValueOnce({ response: 2 })
+    212|     await mocks.onHandlers['update-available']({ version: '2.0.0' })
+       |                                              ^
+    213|
+    214|     expect(mocks.autoUpdater.downloadUpdate).toHaveBeenCalledWith(expe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/26]⎯
+
+ FAIL  src/main/__tests__/updater.ts > main updater module > progress, error, and downloaded handlers update the progress bar and install after confirmation
+TypeError: mocks.onHandlers.update-available is not a function
+ ❯ src/main/__tests__/updater.ts:231:46
+    229|
+    230|     mocks.dialogShowMessageBox.mockResolvedValueOnce({ response: 0 })
+    231|     await mocks.onHandlers['update-available']({ version: '2.0.0' })
+       |                                              ^
+    232|
+    233|     mocks.onHandlers['download-progress']({ percent: 42.123 })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/26]⎯
+
+ FAIL  src/main/__tests__/updater.ts > main updater module > download failure closes progress and shows non-cancel errors
+TypeError: mocks.onHandlers.update-available is not a function
+ ❯ src/main/__tests__/updater.ts:258:46
+    256|     mocks.dialogShowMessageBox.mockResolvedValueOnce({ response: 0 })
+    257|
+    258|     await mocks.onHandlers['update-available']({ version: '2.0.0' })
+       |                                              ^
+    259|     await flushReady()
+    260|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/26]⎯
+
+ FAIL  src/main/__tests__/updater.ts > main updater module > custom update provider resolves github and yank-note sources
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ src/main/__tests__/updater.ts:273:63
+    271|     await flushReady()
+    272|
+    273|     const Provider = mocks.autoUpdater.setFeedURL.mock.calls[0][0].upd…
+       |                                                               ^
+    274|     const provider = new Provider({}, {}, {})
+    275|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/26]⎯
+
+ FAIL  src/main/server/__tests__/convert.ts > server convert module > spawns pandoc with the expected arguments and returns the generated file
+AssertionError: expected "vi.fn()" to be called with arguments: [ Array(3) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "/app/bin/linux-pandoc-2.14.2",
++   "\\app\\bin\\linux-pandoc-2.14.2",
+    [
+      "--self-contained",
+      "--lua-filter",
+-     "/app/resources/pandoc-filter.lua",
++     "\\app\\resources\\pandoc-filter.lua",
+      "--resource-path",
+      "/repo/assets",
+      "-f",
+      "markdown",
+      "-o",
+      "/tmp/yn_convert_1777680000000.docx",
+      "--reference-doc",
+-     "/user/reference.docx",
++     "\\user\\reference.docx",
+    ],
+    {
+-     "env": ObjectContaining {
++     "env": {
++       "ACTIONS_ORCHESTRATION_ID": "83483f6b-a4e2-8de5-a788-ff892e744d16.build-windows-x64.__default",
++       "ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE": "C:\\actionarchivecache\\",
++       "ACTIONS_RUNNER_RETURN_JOB_RESULT_FOR_HOSTED": "1",
++       "AGENT_TOOLSDIRECTORY": "C:\\hostedtoolcache\\windows",
++       "ALLUSERSPROFILE": "C:\\ProgramData",
++       "ANDROID_HOME": "C:\\Android\\android-sdk",
++       "ANDROID_NDK": "C:\\Android\\android-sdk\\ndk\\27.3.13750724",
++       "ANDROID_NDK_HOME": "C:\\Android\\android-sdk\\ndk\\27.3.13750724",
++       "ANDROID_NDK_LATEST_HOME": "C:\\Android\\android-sdk\\ndk\\30.0.16248370",
++       "ANDROID_NDK_ROOT": "C:\\Android\\android-sdk\\ndk\\27.3.13750724",
++       "ANDROID_SDK_ROOT": "C:\\Android\\android-sdk",
++       "ANT_HOME": "C:\\ProgramData\\chocolatey\\lib\\ant\\tools\\apache-ant-1.10.18",
++       "APPDATA": "C:\\Users\\runneradmin\\AppData\\Roaming",
++       "AZURE_CONFIG_DIR": "C:\\azureCli",
++       "AZURE_DEVOPS_CACHE_DIR": "C:\\azureDevOpsCli\\cache",
++       "AZURE_EXTENSION_DIR": "C:\\Program Files\\Common Files\\AzureCliExtensionDirectory",
++       "AZ_DEVOPS_GLOBAL_CONFIG_DIR": "C:\\azureDevOpsCli",
++       "BASE_URL": "/",
++       "CABAL_DIR": "C:\\cabal",
++       "CHOCOLATEYINSTALL": "C:\\ProgramData\\chocolatey",
++       "CHROMEWEBDRIVER": "C:\\SeleniumWebDrivers\\ChromeDriver",
++       "CI": "true",
++       "COBERTURA_HOME": "C:\\cobertura-2.1.1",
++       "COLOR": "0",
++       "COMMONPROGRAMFILES": "C:\\Program Files\\Common Files",
++       "COMMONPROGRAMFILES(X86)": "C:\\Program Files (x86)\\Common Files",
++       "COMMONPROGRAMW6432": "C:\\Program Files\\Common Files",
++       "COMPUTERNAME": "runnervm7itno",
++       "COMSPEC": "C:\\Windows\\system32\\cmd.exe",
++       "CONDA": "C:\\Miniconda",
++       "DEV": "1",
++       "DOTNET_MULTILEVEL_LOOKUP": "0",
++       "DOTNET_NOLOGO": "1",
++       "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
++       "DRIVERDATA": "C:\\Windows\\System32\\Drivers\\DriverData",
++       "EDGEWEBDRIVER": "C:\\SeleniumWebDrivers\\EdgeDriver",
++       "EDITOR": "C:\\Windows\\notepad.exe",
++       "ENABLE_RUNNER_TRACING": "true",
++       "FORCE_TTY": "",
++       "GCM_INTERACTIVE": "Never",
++       "GECKOWEBDRIVER": "C:\\SeleniumWebDrivers\\GeckoDriver",
++       "GHCUP_INSTALL_BASE_PREFIX": "C:\\",
++       "GHCUP_MSYS2": "C:\\msys64",
++       "GITHUB_ACTION": "__run_6",
++       "GITHUB_ACTIONS": "true",
++       "GITHUB_ACTION_REF": "",
++       "GITHUB_ACTION_REPOSITORY": "",
++       "GITHUB_ACTOR": "xiongLewis",
++       "GITHUB_ACTOR_ID": "38576414",
++       "GITHUB_API_URL": "https://api.github.com",
++       "GITHUB_ARTIFACTS": "D:\\a\\_temp\\_runner_file_commands\\artifacts_7cc0baba-3889-4d40-a6dc-2a08ed9d189d",
++       "GITHUB_ARTIFACTS_LIST": "D:\\a\\_temp\\_runner_file_commands\\artifacts_list_7cc0baba-3889-4d40-a6dc-2a08ed9d189d",
++       "GITHUB_BASE_REF": "",
++       "GITHUB_ENV": "D:\\a\\_temp\\_runner_file_commands\\set_env_7cc0baba-3889-4d40-a6dc-2a08ed9d189d",
++       "GITHUB_EVENT_NAME": "push",
++       "GITHUB_EVENT_PATH": "D:\\a\\_temp\\_github_workflow\\event.json",
++       "GITHUB_GRAPHQL_URL": "https://api.github.com/graphql",
++       "GITHUB_HEAD_REF": "",
++       "GITHUB_JOB": "build-windows-x64",
++       "GITHUB_OUTPUT": "D:\\a\\_temp\\_runner_file_commands\\set_output_7cc0baba-3889-4d40-a6dc-2a08ed9d189d",
++       "GITHUB_PATH": "D:\\a\\_temp\\_runner_file_commands\\add_path_7cc0baba-3889-4d40-a6dc-2a08ed9d189d",
++       "GITHUB_REF": "refs/heads/develop",
++       "GITHUB_REF_NAME": "develop",
++       "GITHUB_REF_PROTECTED": "false",
++       "GITHUB_REF_TYPE": "branch",
++       "GITHUB_REPOSITORY": "xiongLewis/YankNote",
++       "GITHUB_REPOSITORY_ID": "1490683301",
++       "GITHUB_REPOSITORY_OWNER": "xiongLewis",
++       "GITHUB_REPOSITORY_OWNER_ID": "38576414",
++       "GITHUB_RETENTION_DAYS": "90",
++       "GITHUB_RUN_ATTEMPT": "1",
++       "GITHUB_RUN_ID": "49241853179",
++       "GITHUB_RUN_NUMBER": "2",
++       "GITHUB_SERVER_URL": "https://github.com",
++       "GITHUB_SHA": "08317dc34aac0b9f5eaae76827b9a2dca3321748",
++       "GITHUB_STATE": "D:\\a\\_temp\\_runner_file_commands\\save_state_7cc0baba-3889-4d40-a6dc-2a08ed9d189d",
++       "GITHUB_STEP_SUMMARY": "D:\\a\\_temp\\_runner_file_commands\\step_summary_7cc0baba-3889-4d40-a6dc-2a08ed9d189d",
++       "GITHUB_TRIGGERING_ACTOR": "xiongLewis",
++       "GITHUB_WORKFLOW": "Build Windows x64 (Community Edition)",
++       "GITHUB_WORKFLOW_REF": "xiongLewis/YankNote/.github/workflows/build-windows.yml@refs/heads/develop",
++       "GITHUB_WORKFLOW_SHA": "08317dc34aac0b9f5eaae76827b9a2dca3321748",
++       "GITHUB_WORKSPACE": "D:\\a\\YankNote\\YankNote",
++       "GOROOT_1_25_X64": "C:\\hostedtoolcache\\windows\\go\\1.25.14\\x64",
++       "GOROOT_1_26_X64": "C:\\hostedtoolcache\\windows\\go\\1.26.11\\x64",
++       "GOROOT_1_27_X64": "C:\\hostedtoolcache\\windows\\go\\1.27.4\\x64",
++       "GRADLE_HOME": "C:\\ProgramData\\chocolatey\\lib\\gradle\\tools\\gradle-9.9.3",
++       "HOME": "C:\\Users\\runneradmin",
++       "HOMEDRIVE": "C:",
++       "HOMEPATH": "\\Users\\runneradmin",
++       "IEWEBDRIVER": "C:\\SeleniumWebDrivers\\IEDriver",
++       "IMAGEOS": "win22",
++       "IMAGEVERSION": "20261207.389.1",
++       "INIT_CWD": "D:\\a\\YankNote\\YankNote",
++       "JAVA_HOME": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\8.0.514-1\\x64",
++       "JAVA_HOME_11_X64": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\11.0.33-100000001\\x64",
++       "JAVA_HOME_17_X64": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\17.0.21-100000002\\x64",
++       "JAVA_HOME_21_X64": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64",
++       "JAVA_HOME_25_X64": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\25.0.5-100000002.0\\x64",
++       "JAVA_HOME_8_X64": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\8.0.514-1\\x64",
+        "LANG": "en_US.UTF-8",
+        "LC_ALL": "en_US.UTF-8",
++       "LOCALAPPDATA": "C:\\Users\\runneradmin\\AppData\\Local",
++       "LOGONSERVER": "\\\\runnervm7itno",
++       "M2": "C:\\ProgramData\\chocolatey\\lib\\maven\\apache-maven-3.9.16\\bin",
++       "M2_REPO": "C:\\ProgramData\\m2",
++       "MAVEN_OPTS": "-Xms256m",
++       "MODE": "test",
++       "NODE": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe",
++       "NODE_ENV": "test",
++       "NPM_COMMAND": "exec",
++       "NPM_CONFIG_CACHE": "C:\\npm\\cache",
++       "NPM_CONFIG_GLOBALCONFIG": "C:\\npm\\prefix\\etc\\npmrc",
++       "NPM_CONFIG_GLOBAL_PREFIX": "C:\\npm\\prefix",
++       "NPM_CONFIG_INIT_MODULE": "C:\\Users\\runneradmin\\.npm-init.js",
++       "NPM_CONFIG_LOCAL_PREFIX": "D:\\a\\YankNote\\YankNote",
++       "NPM_CONFIG_NODE_GYP": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node_modules\\npm\\node_modules\\node-gyp\\bin\\node-gyp.js",
++       "NPM_CONFIG_NOPROXY": "",
++       "NPM_CONFIG_NPM_VERSION": "10.9.9",
++       "NPM_CONFIG_PREFIX": "C:\\npm\\prefix",
++       "NPM_CONFIG_USERCONFIG": "C:\\Users\\runneradmin\\.npmrc",
++       "NPM_CONFIG_USER_AGENT": "npm/10.9.9 node/v22.23.5 win32 x64 workspaces/false ci/github-actions",
++       "NPM_EXECPATH": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node_modules\\npm\\bin\\npm-cli.js",
++       "NPM_LIFECYCLE_EVENT": "npx",
++       "NPM_LIFECYCLE_SCRIPT": "vitest",
++       "NPM_NODE_EXECPATH": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe",
++       "NPM_PACKAGE_JSON": "D:\\a\\YankNote\\YankNote\\package.json",
++       "NPM_PACKAGE_NAME": "yank.note",
++       "NPM_PACKAGE_VERSION": "3.93.1",
++       "NUMBER_OF_PROCESSORS": "4",
++       "OS": "Windows_NT",
++       "PATH": "D:\\a\\YankNote\\YankNote\\node_modules\\.bin;D:\\a\\YankNote\\YankNote\\node_modules\\.bin;D:\\a\\YankNote\\node_modules\\.bin;D:\\a\\node_modules\\.bin;D:\\node_modules\\.bin;C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node_modules\\npm\\node_modules\\@npmcli\\run-script\\lib\\node-gyp-bin;C:\\Program Files\\PowerShell\\7;C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64;C:\\Users\\runneradmin\\AppData\\Roaming\\Python\\Python311\\Scripts;C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Scripts;C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64;C:\\Program Files\\MongoDB\\Server\\7.0\\bin;C:\\aliyun-cli;C:\\vcpkg;C:\\Program Files (x86)\\NSIS\\;C:\\tools\\zstd;C:\\Program Files\\Mercurial\\;C:\\hostedtoolcache\\windows\\stack\\3.11.1\\x64;C:\\cabal\\bin;C:\\\\ghcup\\bin;C:\\mingw64\\bin;C:\\Program Files\\dotnet;C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin;C:\\Program Files\\R\\R-4.6.2\\bin\\x64;C:\\SeleniumWebDrivers\\GeckoDriver;C:\\SeleniumWebDrivers\\EdgeDriver\\;C:\\SeleniumWebDrivers\\ChromeDriver;C:\\Program Files (x86)\\sbt\\bin;C:\\Program Files (x86)\\GitHub CLI;C:\\Program Files\\Git\\bin;C:\\Program Files (x86)\\pipx_bin;C:\\npm\\prefix;C:\\hostedtoolcache\\windows\\go\\1.26.11\\x64\\bin;C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Scripts;C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64;C:\\hostedtoolcache\\windows\\Ruby\\3.3.14\\x64\\bin;C:\\Program Files\\OpenSSL\\bin;C:\\tools\\kotlinc\\bin;C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\8.0.514-1\\x64\\bin;C:\\Program Files\\ImageMagick-7.1.2-Q16-HDRI;C:\\Program Files\\Microsoft SDKs\\Azure\\CLI2\\wbin;C:\\ProgramData\\kind;C:\\ProgramData\\Chocolatey\\bin;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files\\dotnet\\;C:\\Program Files\\PowerShell\\7\\;C:\\Program Files\\Microsoft\\Web Platform Installer\\;C:\\Program Files\\TortoiseSVN\\bin;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\Program Files (x86)\\WiX Toolset v3.14\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\DTS\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\140\\DTS\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\150\\DTS\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\160\\DTS\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Strawberry\\c\\bin;C:\\Strawberry\\perl\\site\\bin;C:\\Strawberry\\perl\\bin;C:\\ProgramData\\chocolatey\\lib\\pulumi\\tools\\Pulumi\\bin;C:\\Program Files\\CMake\\bin;C:\\ProgramData\\chocolatey\\lib\\maven\\apache-maven-3.9.16\\bin;C:\\Program Files\\Microsoft Service Fabric\\bin\\Fabric\\Fabric.Code;C:\\Program Files\\Microsoft SDKs\\Service Fabric\\Tools\\ServiceFabricLocalClusterManager;C:\\Program Files\\nodejs\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\Git\\ucrt64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\GitHub CLI\\;c:\\tools\\php;C:\\Program Files (x86)\\sbt\\bin;C:\\Program Files\\Amazon\\AWSCLIV2\\;C:\\Program Files\\Amazon\\SessionManagerPlugin\\bin\\;C:\\Program Files\\Amazon\\AWSSAMCLI\\bin\\;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\mongosh\\;C:\\Program Files\\LLVM\\bin;C:\\Program Files (x86)\\LLVM\\bin;C:\\Users\\runneradmin\\.dotnet\\tools;C:\\Users\\runneradmin\\.cargo\\bin;C:\\Users\\runneradmin\\AppData\\Local\\Microsoft\\WindowsApps",
++       "PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JSE;.WSF;.WSH;.MSC;.CPL",
++       "PGBIN": "C:\\Program Files\\PostgreSQL\\14\\bin",
++       "PGDATA": "C:\\PostgreSQL\\14\\data",
++       "PGPASSWORD": "root",
++       "PGROOT": "C:\\Program Files\\PostgreSQL\\14",
++       "PGUSER": "postgres",
++       "PHPROOT": "c:\\tools\\php",
++       "PIPX_BIN_DIR": "C:\\Program Files (x86)\\pipx_bin",
++       "PIPX_HOME": "C:\\Program Files (x86)\\pipx",
++       "PKG_CONFIG_PATH": "C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64/lib/pkgconfig",
++       "POWERSHELL_DISTRIBUTION_CHANNEL": "GitHub-Actions-win22",
++       "POWERSHELL_UPDATECHECK": "Off",
++       "PROCESSOR_ARCHITECTURE": "AMD64",
++       "PROCESSOR_IDENTIFIER": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
++       "PROCESSOR_LEVEL": "26",
++       "PROCESSOR_REVISION": "0201",
++       "PROD": "",
++       "PROGRAMDATA": "C:\\ProgramData",
++       "PROGRAMFILES": "C:\\Program Files",
++       "PROGRAMFILES(X86)": "C:\\Program Files (x86)",
++       "PROGRAMW6432": "C:\\Program Files",
++       "PROMPT": "$P$G",
++       "PSMODULEANALYSISCACHEPATH": "C:\\PSModuleAnalysisCachePath\\ModuleAnalysisCache",
++       "PSMODULEPATH": "C:\\Users\\runneradmin\\Documents\\PowerShell\\Modules;C:\\Program Files\\PowerShell\\Modules;c:\\program files\\powershell\\7\\Modules;C:\\\\Modules\\az_15.6.1;C:\\Users\\packer\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\PowerShell\\Modules\\",
++       "PUBLIC": "C:\\Users\\Public",
++       "PYTHON2_ROOT_DIR": "C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64",
++       "PYTHON3_ROOT_DIR": "C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64",
++       "PYTHONLOCATION": "C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64",
++       "PYTHON_ROOT_DIR": "C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64",
++       "RTOOLS45_HOME": "C:\\rtools45",
++       "RUNNER_ARCH": "X64",
++       "RUNNER_ENVIRONMENT": "github-hosted",
++       "RUNNER_NAME": "GitHub Actions 1000000003",
++       "RUNNER_OS": "Windows",
++       "RUNNER_TEMP": "D:\\a\\_temp",
++       "RUNNER_TOOL_CACHE": "C:\\hostedtoolcache\\windows",
++       "RUNNER_TRACKING_ID": "github_a329389f-1d2c-451f-bb37-fc195a341d4a",
++       "RUNNER_WORKSPACE": "D:\\a\\YankNote",
++       "SBT_HOME": "C:\\Program Files (x86)\\sbt\\",
++       "SELENIUM_JAR_PATH": "C:\\selenium\\selenium-server.jar",
++       "SSR": "",
++       "SYSTEMDRIVE": "C:",
++       "SYSTEMROOT": "C:\\Windows",
++       "TEMP": "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp",
++       "TEST": "true",
++       "TMP": "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp",
++       "USERDOMAIN": "runnervm7itno",
++       "USERDOMAIN_ROAMINGPROFILE": "runnervm7itno",
++       "USERNAME": "runneradmin",
++       "USERPROFILE": "C:\\Users\\runneradmin",
++       "VCPKG_INSTALLATION_ROOT": "C:\\vcpkg",
++       "VITEST": "true",
++       "VITEST_MODE": "RUN",
++       "VITEST_POOL_ID": "1",
++       "VITEST_WORKER_ID": "144",
++       "WINDIR": "C:\\Windows",
++       "WIX": "C:\\Program Files (x86)\\WiX Toolset v3.14\\",
+      },
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/convert.ts:76:25
+     74|     const resultPromise = convert('# Title', 'markdown', 'docx', '/rep…
+     75|
+     76|     expect(mocks.spawn).toHaveBeenCalledWith('/app/bin/linux-pandoc-2.…
+       |                         ^
+     77|       '--self-contained',
+     78|       '--lua-filter', '/app/resources/pandoc-filter.lua',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/26]⎯
+
+ FAIL  src/main/server/__tests__/index.ts > server index module > guards the actual executable embed file including static and encoded aliases
+AssertionError: expected 200 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 200
+
+ ❯ src/main/server/__tests__/index.ts:499:62
+    497|       ]) {
+    498|         mocks.fsReadFile.mockClear()
+    499|         expect((await runRequest({ path, headers })).status).toBe(403)
+       |                                                              ^
+    500|         expect(mocks.fsReadFile).not.toHaveBeenCalled()
+    501|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/26]⎯
+
+ FAIL  src/main/server/__tests__/index.ts > server index module > preserves distinct static files and fails closed if embed aliases cannot be classified
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ src/main/server/__tests__/index.ts:520:96
+    518|     mocks.fsExistsSync.mockReturnValue(true)
+    519|     mocks.fsStatSync.mockImplementation((filePath: string) => ({ isDir…
+    520|     expect((await runRequest({ path: '/index.html', headers: { origin:…
+       |                                                                                                ^
+    521|     mocks.fsRealpathSync.mockImplementation((filePath: string) => file…
+    522|     expect((await runRequest({ path: '/alias.html', headers: { origin:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/26]⎯
+
+ FAIL  src/main/server/__tests__/index.ts > server index module > dispatches simple content routes for search, plantuml, run, convert, help, plugins, and premium
+AssertionError: expected "vi.fn()" to be called with arguments: [ '/help/README.md', 'utf-8' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "/help/README.md",
++   "D:\\help\\README.md",
+    "utf-8",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:803:30
+    801|
+    802|     await runRequest({ path: '/api/help', query: { doc: 'README.md' } …
+    803|     expect(mocks.fsReadFile).toHaveBeenCalledWith('/help/README.md', '…
+       |                              ^
+    804|
+    805|     mocks.fsReaddir.mockResolvedValueOnce([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/26]⎯
+
+ FAIL  src/main/server/__tests__/index.ts > server index module > help query parameter path > serves a contained file: README.md
+ FAIL  src/main/server/__tests__/index.ts > server index module > help query parameter path > serves a contained file: /README.md
+AssertionError: expected "vi.fn()" to be called with arguments: [ '\help\README.md' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "\\help\\README.md",
++   "D:\\help\\README.md",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:827:34
+    825|       expect(ctx.status).toBe(200)
+    826|       if (parameter === 'path') {
+    827|         expect(mocks.fsReadFile).toHaveBeenCalledWith(target)
+       |                                  ^
+    828|         expect(ctx.body).toEqual(Buffer.from('asset'))
+    829|       } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/26]⎯
+
+ FAIL  src/main/server/__tests__/index.ts > server index module > help query parameter path > serves a contained file: nested/guide.png
+ FAIL  src/main/server/__tests__/index.ts > server index module > help query parameter path > serves a contained file: /nested/guide.png
+AssertionError: expected "vi.fn()" to be called with arguments: [ '\help\nested\guide.png' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "\\help\\nested\\guide.png",
++   "D:\\help\\nested\\guide.png",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:827:34
+    825|       expect(ctx.status).toBe(200)
+    826|       if (parameter === 'path') {
+    827|         expect(mocks.fsReadFile).toHaveBeenCalledWith(target)
+       |                                  ^
+    828|         expect(ctx.body).toEqual(Buffer.from('asset'))
+    829|       } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/26]⎯
+
+ FAIL  src/main/server/__tests__/index.ts > server index module > help query parameter doc > serves a contained file: README.md
+ FAIL  src/main/server/__tests__/index.ts > server index module > help query parameter doc > serves a contained file: /README.md
+AssertionError: expected "vi.fn()" to be called with arguments: [ '\help\README.md', 'utf-8' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "\\help\\README.md",
++   "D:\\help\\README.md",
+    "utf-8",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:830:34
+    828|         expect(ctx.body).toEqual(Buffer.from('asset'))
+    829|       } else {
+    830|         expect(mocks.fsReadFile).toHaveBeenCalledWith(target, 'utf-8')
+       |                                  ^
+    831|         expect(ctx.body).toEqual({ status: 'ok', message: 'success', d…
+    832|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/26]⎯
+
+ FAIL  src/main/server/__tests__/index.ts > server index module > help query parameter doc > serves a contained file: nested/guide.png
+ FAIL  src/main/server/__tests__/index.ts > server index module > help query parameter doc > serves a contained file: /nested/guide.png
+AssertionError: expected "vi.fn()" to be called with arguments: [ '\help\nested\guide.png', 'utf-8' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "\\help\\nested\\guide.png",
++   "D:\\help\\nested\\guide.png",
+    "utf-8",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:830:34
+    828|         expect(ctx.body).toEqual(Buffer.from('asset'))
+    829|       } else {
+    830|         expect(mocks.fsReadFile).toHaveBeenCalledWith(target, 'utf-8')
+       |                                  ^
+    831|         expect(ctx.body).toEqual({ status: 'ok', message: 'success', d…
+    832|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/26]⎯
+
+ FAIL  src/main/server/__tests__/index.ts > server index module > handles tmp files, user files, and recursive user directories
+AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+@@ -1,7 +1,7 @@
+  [
+-   StringContaining "/yank-note-a_b.txt",
++   "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\yank-note-a_b.txt",
+    {
+      "data": [
+        104,
+        105,
+      ],
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:875:31
+    873|   test('handles tmp files, user files, and recursive user directories'…
+    874|     await runRequest({ method: 'POST', path: '/api/tmp-file', query: {…
+    875|     expect(mocks.fsWriteFile).toHaveBeenCalledWith(expect.stringContai…
+       |                               ^
+    876|
+    877|     await runRequest({ path: '/api/tmp-file', query: { name: 'a/b.txt'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/26]⎯
+
+ FAIL  src/main/server/__tests__/index.ts > server index module > wraps attachment, private repo, custom css, and proxy error boundaries
+AssertionError: expected "vi.fn()" to be called with arguments: [ '/themes/github.css', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+@@ -1,7 +1,7 @@
+  [
+-   "/themes/github.css",
++   "\\themes\\github.css",
+    {
+      "data": [
+        100,
+        101,
+        102,
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:1058:31
+    1056|       .mockResolvedValueOnce(Buffer.from('restored css'))
+    1057|     const css = await runRequest({ path: '/custom-css' })
+    1058|     expect(mocks.fsWriteFile).toHaveBeenCalledWith('/themes/github.css…
+       |                               ^
+    1059|     expect(mocks.configSet).toHaveBeenCalledWith('custom-css', 'github…
+    1060|     expect(css.body).toEqual(Buffer.from('restored css'))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/26]⎯
+
+ FAIL  src/main/server/__tests__/index.ts > server index module > serves help assets, settings bootstrap js, extension files, and proxy dispatchers
+AssertionError: expected "vi.fn()" to be called with arguments: [ '/help/guide.png' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "/help/guide.png",
++   "D:\\help\\guide.png",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:1113:30
+    1111|     const helpAsset = await runRequest({ path: '/api/help', query: { p…
+    1112|     expect(helpAsset.type).toBe('image/png')
+    1113|     expect(mocks.fsReadFile).toHaveBeenCalledWith('/help/guide.png')
+       |                              ^
+    1114|
+    1115|     mocks.configGetAll.mockReturnValueOnce({ theme: 'plain.css', 'api-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/26]⎯
+
+ FAIL  src/main/server/__tests__/index.ts > server index module > falls back through static, theme, directory index, and missing files
+AssertionError: expected "vi.fn()" to be called with arguments: [ '/themes/custom.css' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "/themes/custom.css",
++   "D:\\themes\\custom.css",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:1149:30
+    1147|       .mockReturnValueOnce(true)
+    1148|     const themeFallback = await runRequest({ path: '/custom.css' })
+    1149|     expect(mocks.fsReadFile).toHaveBeenCalledWith('/themes/custom.css')
+       |                              ^
+    1150|     expect(themeFallback.body).toEqual(Buffer.from('disk-content'))
+    1151|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/26]⎯
+
+ FAIL  src/main/server/__tests__/mcp.ts > MCP server request handling > serves markdown docs, reloads the main window, and exports documents
+AssertionError: expected "vi.fn()" to be called with arguments: [ '/help/FEATURES.md', 'utf-8' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "/help/FEATURES.md",
++   "\\help\\FEATURES.md",
+    "utf-8",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/mcp.ts:202:28
+    200|       content: '# Features',
+    201|     })
+    202|     expect(mocks.readFile).toHaveBeenCalledWith('/help/FEATURES.md', '…
+       |                            ^
+    203|
+    204|     const actions = new Map<string, any>([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/26]⎯
+
+ FAIL  src/main/server/__tests__/run.ts > server run module > writes template code to a temporary file and removes matching files after output closes
+AssertionError: expected "vi.fn()" to be called with arguments: [ '/tmp/yn-run-4fzzzxjylrx.py', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "/tmp/yn-run-4fzzzxjylrx.py",
++   "\\tmp\\yn-run-4fzzzxjylrx.py",
+    "print(2)",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/run.ts:109:29
+    107|
+    108|     await expect(resultPromise).resolves.toBe(output)
+    109|     expect(mocks.writeFile).toHaveBeenCalledWith('/tmp/yn-run-4fzzzxjy…
+       |                             ^
+    110|     expect(mocks.exec.mock.calls[0][0]).toBe('python /tmp/yn-run-4fzzz…
+    111|     expect(mocks.glob).toHaveBeenCalledWith('/tmp/yn-run-4fzzzxjylrx*'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/26]⎯
+
+ FAIL  src/main/server/__tests__/watch-worker.ts > main server watch-worker module > initializes chokidar with regex ignored option and enqueues markdown content
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/main/server/__tests__/watch-worker.ts:84:56
+     82|     })
+     83|     const ignored = mocks.watch.mock.calls[0][1].ignored
+     84|     expect(ignored('/repo/node_modules/pkg/index.js')).toBe(true)
+       |                                                        ^
+     85|     expect(ignored('/repo/src/index.js')).toBe(false)
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/26]⎯
+
+ FAIL  src/renderer/services/__tests__/indexer.ts > constructs worker rpc channels and exposes document manager
+AssertionError: expected '/D:/indexer-worker.js' to be '/indexer-worker.js' // Object.is equality
+
+Expected: "/indexer-worker.js"
+Received: "/D:/indexer-worker.js"
+
+ ❯ src/renderer/services/__tests__/indexer.ts:115:41
+    113|   await Promise.resolve()
+    114|
+    115|   expect(mocks.workers[0].url.pathname).toBe('/indexer-worker.js')
+       |                                         ^
+    116|   expect(mocks.workers[0].options).toStrictEqual({ type: 'module' })
+    117|   expect(mocks.clientChannels).toHaveLength(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/26]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 6 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: ENOENT: no such file or directory, scandir 'D:\app'
+ ❯ readdirSync node:fs:1590:26
+ ❯ init src/main/updater.ts:101:22
+     99|
+    100|   if (process.platform === 'win32') {
+    101|     const fileList = readdirSync(dirname(app.getPath('exe')))
+       |                      ^
+    102|     const hasUninstall = fileList.some(x => x.includes('Uninstall'))
+    103|     if (!hasUninstall) {
+ ❯ src/main/updater.ts:245:3
+ ❯ processTicksAndRejections node:internal/process/task_queues:103:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4058, code: 'ENOENT', syscall: 'scandir', path: 'D:\app' }
+This error originated in "src/main/__tests__/updater.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: ENOENT: no such file or directory, scandir 'D:\app'
+ ❯ readdirSync node:fs:1590:26
+ ❯ init src/main/updater.ts:101:22
+     99|
+    100|   if (process.platform === 'win32') {
+    101|     const fileList = readdirSync(dirname(app.getPath('exe')))
+       |                      ^
+    102|     const hasUninstall = fileList.some(x => x.includes('Uninstall'))
+    103|     if (!hasUninstall) {
+ ❯ src/main/updater.ts:245:3
+ ❯ processTicksAndRejections node:internal/process/task_queues:103:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4058, code: 'ENOENT', syscall: 'scandir', path: 'D:\app' }
+This error originated in "src/main/__tests__/updater.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: ENOENT: no such file or directory, scandir 'D:\app'
+ ❯ readdirSync node:fs:1590:26
+ ❯ init src/main/updater.ts:101:22
+     99|
+    100|   if (process.platform === 'win32') {
+    101|     const fileList = readdirSync(dirname(app.getPath('exe')))
+       |                      ^
+    102|     const hasUninstall = fileList.some(x => x.includes('Uninstall'))
+    103|     if (!hasUninstall) {
+ ❯ src/main/updater.ts:245:3
+ ❯ processTicksAndRejections node:internal/process/task_queues:103:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4058, code: 'ENOENT', syscall: 'scandir', path: 'D:\app' }
+This error originated in "src/main/__tests__/updater.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: ENOENT: no such file or directory, scandir 'D:\app'
+ ❯ readdirSync node:fs:1590:26
+ ❯ init src/main/updater.ts:101:22
+     99|
+    100|   if (process.platform === 'win32') {
+    101|     const fileList = readdirSync(dirname(app.getPath('exe')))
+       |                      ^
+    102|     const hasUninstall = fileList.some(x => x.includes('Uninstall'))
+    103|     if (!hasUninstall) {
+ ❯ src/main/updater.ts:245:3
+ ❯ processTicksAndRejections node:internal/process/task_queues:103:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4058, code: 'ENOENT', syscall: 'scandir', path: 'D:\app' }
+This error originated in "src/main/__tests__/updater.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: ENOENT: no such file or directory, scandir 'D:\app'
+ ❯ readdirSync node:fs:1590:26
+ ❯ init src/main/updater.ts:101:22
+     99|
+    100|   if (process.platform === 'win32') {
+    101|     const fileList = readdirSync(dirname(app.getPath('exe')))
+       |                      ^
+    102|     const hasUninstall = fileList.some(x => x.includes('Uninstall'))
+    103|     if (!hasUninstall) {
+ ❯ src/main/updater.ts:245:3
+ ❯ processTicksAndRejections node:internal/process/task_queues:103:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4058, code: 'ENOENT', syscall: 'scandir', path: 'D:\app' }
+This error originated in "src/main/__tests__/updater.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: ENOENT: no such file or directory, scandir 'D:\app'
+ ❯ readdirSync node:fs:1590:26
+ ❯ init src/main/updater.ts:101:22
+     99|
+    100|   if (process.platform === 'win32') {
+    101|     const fileList = readdirSync(dirname(app.getPath('exe')))
+       |                      ^
+    102|     const hasUninstall = fileList.some(x => x.includes('Uninstall'))
+    103|     if (!hasUninstall) {
+ ❯ src/main/updater.ts:245:3
+ ❯ processTicksAndRejections node:internal/process/task_queues:103:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4058, code: 'ENOENT', syscall: 'scandir', path: 'D:\app' }
+This error originated in "src/main/__tests__/updater.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  8 failed | 192 passed (200)
+      Tests  26 failed | 1412 passed | 1 skipped (1439)
+     Errors  6 errors
+   Start at  08:16:00
+   Duration  54.40s (transform 9.25s, setup 0ms, import 30.20s, tests 14.96s, environment 81.61s)
+
+
+Error: Error: ENOENT: no such file or directory, scandir 'D:\app'
+ ❯ init src/main/updater.ts:101:22
+ ❯ src/main/updater.ts:245:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4058, code: 'ENOENT', syscall: 'scandir', path: 'D:\app' }
+This error originated in "src/main/__tests__/updater.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+
+Error: Error: ENOENT: no such file or directory, scandir 'D:\app'
+ ❯ init src/main/updater.ts:101:22
+ ❯ src/main/updater.ts:245:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4058, code: 'ENOENT', syscall: 'scandir', path: 'D:\app' }
+This error originated in "src/main/__tests__/updater.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+
+Error: Error: ENOENT: no such file or directory, scandir 'D:\app'
+ ❯ init src/main/updater.ts:101:22
+ ❯ src/main/updater.ts:245:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4058, code: 'ENOENT', syscall: 'scandir', path: 'D:\app' }
+This error originated in "src/main/__tests__/updater.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+
+Error: Error: ENOENT: no such file or directory, scandir 'D:\app'
+ ❯ init src/main/updater.ts:101:22
+ ❯ src/main/updater.ts:245:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4058, code: 'ENOENT', syscall: 'scandir', path: 'D:\app' }
+This error originated in "src/main/__tests__/updater.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+
+Error: Error: ENOENT: no such file or directory, scandir 'D:\app'
+ ❯ init src/main/updater.ts:101:22
+ ❯ src/main/updater.ts:245:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4058, code: 'ENOENT', syscall: 'scandir', path: 'D:\app' }
+This error originated in "src/main/__tests__/updater.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+
+Error: Error: ENOENT: no such file or directory, scandir 'D:\app'
+ ❯ init src/main/updater.ts:101:22
+ ❯ src/main/updater.ts:245:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4058, code: 'ENOENT', syscall: 'scandir', path: 'D:\app' }
+This error originated in "src/main/__tests__/updater.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+
+Error: AssertionError: expected 'D:\a\YankNote\YankNote\src\main\asset…' to contain '/assets/icon.png'
+
+Expected: "/assets/icon.png"
+Received: "D:\a\YankNote\YankNote\src\main\assets\icon.png"
+
+ ❯ src/main/__tests__/app.ts:445:30
+
+
+
+Error: AssertionError: expected "vi.fn()" to be called with arguments: [ ObjectContaining{…} ]
+
+Number of calls: 0
+
+ ❯ src/main/__tests__/updater.ts:170:42
+
+
+
+Error: TypeError: mocks.onHandlers.update-available is not a function
+ ❯ src/main/__tests__/updater.ts:212:46
+
+
+
+Error: TypeError: mocks.onHandlers.update-available is not a function
+ ❯ src/main/__tests__/updater.ts:231:46
+
+
+
+Error: TypeError: mocks.onHandlers.update-available is not a function
+ ❯ src/main/__tests__/updater.ts:258:46
+
+
+
+Error: TypeError: Cannot read properties of undefined (reading '0')
+ ❯ src/main/__tests__/updater.ts:273:63
+
+
+
+Error: AssertionError: expected "vi.fn()" to be called with arguments: [ Array(3) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "/app/bin/linux-pandoc-2.14.2",
++   "\\app\\bin\\linux-pandoc-2.14.2",
+    [
+      "--self-contained",
+      "--lua-filter",
+-     "/app/resources/pandoc-filter.lua",
++     "\\app\\resources\\pandoc-filter.lua",
+      "--resource-path",
+      "/repo/assets",
+      "-f",
+      "markdown",
+      "-o",
+      "/tmp/yn_convert_1777680000000.docx",
+      "--reference-doc",
+-     "/user/reference.docx",
++     "\\user\\reference.docx",
+    ],
+    {
+-     "env": ObjectContaining {
++     "env": {
++       "ACTIONS_ORCHESTRATION_ID": "83483f6b-a4e2-8de5-a788-ff892e744d16.build-windows-x64.__default",
++       "ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE": "C:\\actionarchivecache\\",
++       "ACTIONS_RUNNER_RETURN_JOB_RESULT_FOR_HOSTED": "1",
++       "AGENT_TOOLSDIRECTORY": "C:\\hostedtoolcache\\windows",
++       "ALLUSERSPROFILE": "C:\\ProgramData",
++       "ANDROID_HOME": "C:\\Android\\android-sdk",
++       "ANDROID_NDK": "C:\\Android\\android-sdk\\ndk\\27.3.13750724",
++       "ANDROID_NDK_HOME": "C:\\Android\\android-sdk\\ndk\\27.3.13750724",
++       "ANDROID_NDK_LATEST_HOME": "C:\\Android\\android-sdk\\ndk\\30.0.16248370",
++       "ANDROID_NDK_ROOT": "C:\\Android\\android-sdk\\ndk\\27.3.13750724",
++       "ANDROID_SDK_ROOT": "C:\\Android\\android-sdk",
++       "ANT_HOME": "C:\\ProgramData\\chocolatey\\lib\\ant\\tools\\apache-ant-1.10.18",
++       "APPDATA": "C:\\Users\\runneradmin\\AppData\\Roaming",
++       "AZURE_CONFIG_DIR": "C:\\azureCli",
++       "AZURE_DEVOPS_CACHE_DIR": "C:\\azureDevOpsCli\\cache",
++       "AZURE_EXTENSION_DIR": "C:\\Program Files\\Common Files\\AzureCliExtensionDirectory",
++       "AZ_DEVOPS_GLOBAL_CONFIG_DIR": "C:\\azureDevOpsCli",
++       "BASE_URL": "/",
++       "CABAL_DIR": "C:\\cabal",
++       "CHOCOLATEYINSTALL": "C:\\ProgramData\\chocolatey",
++       "CHROMEWEBDRIVER": "C:\\SeleniumWebDrivers\\ChromeDriver",
++       "CI": "true",
++       "COBERTURA_HOME": "C:\\cobertura-2.1.1",
++       "COLOR": "0",
++       "COMMONPROGRAMFILES": "C:\\Program Files\\Common Files",
++       "COMMONPROGRAMFILES(X86)": "C:\\Program Files (x86)\\Common Files",
++       "COMMONPROGRAMW6432": "C:\\Program Files\\Common Files",
++       "COMPUTERNAME": "runnervm7itno",
++       "COMSPEC": "C:\\Windows\\system32\\cmd.exe",
++       "CONDA": "C:\\Miniconda",
++       "DEV": "1",
++       "DOTNET_MULTILEVEL_LOOKUP": "0",
++       "DOTNET_NOLOGO": "1",
++       "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
++       "DRIVERDATA": "C:\\Windows\\System32\\Drivers\\DriverData",
++       "EDGEWEBDRIVER": "C:\\SeleniumWebDrivers\\EdgeDriver",
++       "EDITOR": "C:\\Windows\\notepad.exe",
++       "ENABLE_RUNNER_TRACING": "true",
++       "FORCE_TTY": "",
++       "GCM_INTERACTIVE": "Never",
++       "GECKOWEBDRIVER": "C:\\SeleniumWebDrivers\\GeckoDriver",
++       "GHCUP_INSTALL_BASE_PREFIX": "C:\\",
++       "GHCUP_MSYS2": "C:\\msys64",
++       "GITHUB_ACTION": "__run_6",
++       "GITHUB_ACTIONS": "true",
++       "GITHUB_ACTION_REF": "",
++       "GITHUB_ACTION_REPOSITORY": "",
++       "GITHUB_ACTOR": "xiongLewis",
++       "GITHUB_ACTOR_ID": "38576414",
++       "GITHUB_API_URL": "https://api.github.com",
++       "GITHUB_ARTIFACTS": "D:\\a\\_temp\\_runner_file_commands\\artifacts_7cc0baba-3889-4d40-a6dc-2a08ed9d189d",
++       "GITHUB_ARTIFACTS_LIST": "D:\\a\\_temp\\_runner_file_commands\\artifacts_list_7cc0baba-3889-4d40-a6dc-2a08ed9d189d",
++       "GITHUB_BASE_REF": "",
++       "GITHUB_ENV": "D:\\a\\_temp\\_runner_file_commands\\set_env_7cc0baba-3889-4d40-a6dc-2a08ed9d189d",
++       "GITHUB_EVENT_NAME": "push",
++       "GITHUB_EVENT_PATH": "D:\\a\\_temp\\_github_workflow\\event.json",
++       "GITHUB_GRAPHQL_URL": "https://api.github.com/graphql",
++       "GITHUB_HEAD_REF": "",
++       "GITHUB_JOB": "build-windows-x64",
++       "GITHUB_OUTPUT": "D:\\a\\_temp\\_runner_file_commands\\set_output_7cc0baba-3889-4d40-a6dc-2a08ed9d189d",
++       "GITHUB_PATH": "D:\\a\\_temp\\_runner_file_commands\\add_path_7cc0baba-3889-4d40-a6dc-2a08ed9d189d",
++       
+
+Error: AssertionError: expected 200 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 200
+
+ ❯ src/main/server/__tests__/index.ts:499:62
+
+
+
+Error: AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ src/main/server/__tests__/index.ts:520:96
+
+
+
+Error: AssertionError: expected "vi.fn()" to be called with arguments: [ '/help/README.md', 'utf-8' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "/help/README.md",
++   "D:\\help\\README.md",
+    "utf-8",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:803:30
+
+
+
+Error: AssertionError: expected "vi.fn()" to be called with arguments: [ '\help\README.md' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "\\help\\README.md",
++   "D:\\help\\README.md",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:827:34
+
+
+
+Error: AssertionError: expected "vi.fn()" to be called with arguments: [ '\help\README.md' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "\\help\\README.md",
++   "D:\\help\\README.md",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:827:34
+
+
+
+Error: AssertionError: expected "vi.fn()" to be called with arguments: [ '\help\nested\guide.png' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "\\help\\nested\\guide.png",
++   "D:\\help\\nested\\guide.png",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:827:34
+
+
+
+Error: AssertionError: expected "vi.fn()" to be called with arguments: [ '\help\nested\guide.png' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "\\help\\nested\\guide.png",
++   "D:\\help\\nested\\guide.png",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:827:34
+
+
+
+Error: AssertionError: expected "vi.fn()" to be called with arguments: [ '\help\README.md', 'utf-8' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "\\help\\README.md",
++   "D:\\help\\README.md",
+    "utf-8",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:830:34
+
+
+
+Error: AssertionError: expected "vi.fn()" to be called with arguments: [ '\help\README.md', 'utf-8' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "\\help\\README.md",
++   "D:\\help\\README.md",
+    "utf-8",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:830:34
+
+
+
+Error: AssertionError: expected "vi.fn()" to be called with arguments: [ '\help\nested\guide.png', 'utf-8' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "\\help\\nested\\guide.png",
++   "D:\\help\\nested\\guide.png",
+    "utf-8",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:830:34
+
+
+
+Error: AssertionError: expected "vi.fn()" to be called with arguments: [ '\help\nested\guide.png', 'utf-8' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "\\help\\nested\\guide.png",
++   "D:\\help\\nested\\guide.png",
+    "utf-8",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:830:34
+
+
+
+Error: AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+@@ -1,7 +1,7 @@
+  [
+-   StringContaining "/yank-note-a_b.txt",
++   "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\yank-note-a_b.txt",
+    {
+      "data": [
+        104,
+        105,
+      ],
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:875:31
+
+
+
+Error: AssertionError: expected "vi.fn()" to be called with arguments: [ '/themes/github.css', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+@@ -1,7 +1,7 @@
+  [
+-   "/themes/github.css",
++   "\\themes\\github.css",
+    {
+      "data": [
+        100,
+        101,
+        102,
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:1058:31
+
+
+
+Error: AssertionError: expected "vi.fn()" to be called with arguments: [ '/help/guide.png' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "/help/guide.png",
++   "D:\\help\\guide.png",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:1113:30
+
+
+
+Error: AssertionError: expected "vi.fn()" to be called with arguments: [ '/themes/custom.css' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "/themes/custom.css",
++   "D:\\themes\\custom.css",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/index.ts:1149:30
+
+
+
+Error: AssertionError: expected "vi.fn()" to be called with arguments: [ '/help/FEATURES.md', 'utf-8' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "/help/FEATURES.md",
++   "\\help\\FEATURES.md",
+    "utf-8",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/mcp.ts:202:28
+
+
+
+Error: AssertionError: expected "vi.fn()" to be called with arguments: [ '/tmp/yn-run-4fzzzxjylrx.py', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "/tmp/yn-run-4fzzzxjylrx.py",
++   "\\tmp\\yn-run-4fzzzxjylrx.py",
+    "print(2)",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/main/server/__tests__/run.ts:109:29
+
+
+
+Error: AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/main/server/__tests__/watch-worker.ts:84:56
+
+
+
+Error: AssertionError: expected '/D:/indexer-worker.js' to be '/indexer-worker.js' // Object.is equality
+
+Expected: "/indexer-worker.js"
+Received: "/D:/indexer-worker.js"
+
+ ❯ src/renderer/services/__tests__/indexer.ts:115:41
+
+
+Error: Process completed with exit code 1.

@@ -106,9 +106,10 @@ describe('server run module', () => {
     output.emit('close')
 
     await expect(resultPromise).resolves.toBe(output)
-    expect(mocks.writeFile).toHaveBeenCalledWith('/tmp/yn-run-4fzzzxjylrx.py', 'print(2)')
-    expect(mocks.exec.mock.calls[0][0]).toBe('python /tmp/yn-run-4fzzzxjylrx.py')
-    expect(mocks.glob).toHaveBeenCalledWith('/tmp/yn-run-4fzzzxjylrx*', {}, expect.any(Function))
+    const expectedTmpFile = mocks.pathJoin('/tmp', 'yn-run-4fzzzxjylrx.py')
+    expect(mocks.writeFile).toHaveBeenCalledWith(expectedTmpFile, 'print(2)')
+    expect(mocks.exec.mock.calls[0][0]).toBe(`python ${expectedTmpFile}`)
+    expect(mocks.glob).toHaveBeenCalledWith(mocks.pathJoin('/tmp', 'yn-run-4fzzzxjylrx*'), {}, expect.any(Function))
     expect(mocks.remove).toHaveBeenCalledWith('/tmp/yn-run-a.py')
     vi.mocked(Math.random).mockRestore()
   })

@@ -1,3 +1,4 @@
+import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({
@@ -199,7 +200,7 @@ describe('MCP server request handling', () => {
       fileName: 'FEATURES.md',
       content: '# Features',
     })
-    expect(mocks.readFile).toHaveBeenCalledWith('/help/FEATURES.md', 'utf-8')
+    expect(mocks.readFile).toHaveBeenCalledWith(path.join('/help', 'FEATURES.md'), 'utf-8')
 
     const actions = new Map<string, any>([
       ['set-url-mode', vi.fn()],

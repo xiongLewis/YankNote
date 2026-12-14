@@ -442,7 +442,7 @@ describe('main app entry', () => {
       },
     })
     expect(win.options.frame).toBeUndefined()
-    expect(win.options.icon).toContain('/assets/icon.png')
+    expect(win.options.icon.replace(/\\/g, '/')).toContain('/assets/icon.png')
     expect(win.setMenu).toHaveBeenCalledWith(null)
     expect(win.loadURL).toHaveBeenCalledWith('url:scheme:4555:8066')
     expect(mocks.initJSONRPCClient).toHaveBeenCalledWith(win.webContents)

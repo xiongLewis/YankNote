@@ -48,6 +48,19 @@ vi.mock('electron', () => ({
   },
 }))
 
+vi.mock('fs', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('fs')>()
+  const readdirSync = (...args: any[]) => mocks.readdirSync(...args)
+  return {
+    ...actual,
+    default: {
+      ...actual,
+      readdirSync,
+    },
+    readdirSync,
+  }
+})
+
 vi.mock('electron-updater', () => ({
   autoUpdater: mocks.autoUpdater,
   CancellationToken: class CancellationToken {

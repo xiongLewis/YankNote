@@ -112,7 +112,7 @@ beforeEach(() => {
 test('constructs worker rpc channels and exposes document manager', async () => {
   await Promise.resolve()
 
-  expect(mocks.workers[0].url.pathname).toBe('/indexer-worker.js')
+  expect(mocks.workers[0].url.pathname).toMatch(/\/indexer-worker\.js$/)
   expect(mocks.workers[0].options).toStrictEqual({ type: 'module' })
   expect(mocks.clientChannels).toHaveLength(1)
   expect(mocks.serverChannels).toHaveLength(1)

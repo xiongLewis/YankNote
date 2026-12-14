@@ -1,3 +1,5 @@
+import path from 'node:path'
+
 const mocks = vi.hoisted(() => {
   const EventEmitter = require('node:events')
 
@@ -73,13 +75,13 @@ describe('server convert module', () => {
     const convert = await loadConvert()
     const resultPromise = convert('# Title', 'markdown', 'docx', '/repo/assets')
 
-    expect(mocks.spawn).toHaveBeenCalledWith('/app/bin/linux-pandoc-2.14.2', [
+    expect(mocks.spawn).toHaveBeenCalledWith(path.join('/app/bin', 'linux-pandoc-2.14.2'), [
       '--self-contained',
-      '--lua-filter', '/app/resources/pandoc-filter.lua',
+      '--lua-filter', path.join('/app/resources', 'pandoc-filter.lua'),
       '--resource-path', '/repo/assets',
       '-f', 'markdown',
       '-o', '/tmp/yn_convert_1777680000000.docx',
-      '--reference-doc', '/user/reference.docx'
+      '--reference-doc', path.join('/user', 'reference.docx')
     ], {
       env: expect.objectContaining({
         LANG: 'en_US.UTF-8',

@@ -1,6 +1,5 @@
 import * as fs from 'fs-extra'
 import chokidar from 'chokidar'
-import path from 'path'
 import { isMarkdownFile } from '../../share/misc'
 
 export type Message = { id: number, type: 'init' | 'stop' | 'enqueue', payload?: any }
@@ -14,7 +13,7 @@ function init (id: number, filePath: string | string[], options: WatchOpts) {
     if (ignoredRegexStr && typeof ignoredRegexStr === 'string') {
       const ignoredRegex = new RegExp(ignoredRegexStr)
       options.ignored = (str: string) => {
-        return str.split(path.sep)
+        return str.split(/[/\\]/)
           .some((x, i, arr) => ignoredRegex.test(i === arr.length - 1 ? x : x + '/'))
       }
     }

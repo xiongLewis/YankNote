@@ -487,8 +487,9 @@ describe('server index module', () => {
   })
 
   test('guards the actual executable embed file including static and encoded aliases', async () => {
+    const norm = (p: string) => p.replace(/\\/g, '/').replace(/^[A-Za-z]:/, '').toLowerCase()
     mocks.fsExistsSync.mockReturnValue(true)
-    mocks.fsStatSync.mockImplementation((filePath: string) => ({ isDirectory: () => filePath.toLowerCase() === '/static/embed', mtime: new Date(), size: 9 }))
+    mocks.fsStatSync.mockImplementation((filePath: string) => ({ isDirectory: () => norm(filePath) === '/static/embed', mtime: new Date(), size: 9 }))
     for (const path of ['/embed/', '/embed/index.html', '/static/embed/', '/static/embed/index.html', '/%65mbed/index.html', '/static/./embed/index.html', '/EMBED/index.html', '/embed/INDEX.HTML', '/EMBED/']) {
       for (const headers of [
         { origin: undefined },
@@ -515,13 +516,15 @@ describe('server index module', () => {
   })
 
   test('preserves distinct static files and fails closed if embed aliases cannot be classified', async () => {
+    const norm = (p: string) => p.replace(/\\/g, '/').replace(/^[A-Za-z]:/, '').toLowerCase()
+    const resolvedEmbed = mocks.nodePath.resolve('/static', 'embed/index.html')
     mocks.fsExistsSync.mockReturnValue(true)
-    mocks.fsStatSync.mockImplementation((filePath: string) => ({ isDirectory: () => false, mtime: new Date(), size: 9, dev: 1, ino: filePath === '/static/embed/index.html' ? 42 : 43 }))
+    mocks.fsStatSync.mockImplementation((filePath: string) => ({ isDirectory: () => false, mtime: new Date(), size: 9, dev: 1, ino: norm(filePath) === '/static/embed/index.html' ? 42 : 43 }))
     expect((await runRequest({ path: '/index.html', headers: { origin: undefined } })).status).toBe(200)
-    mocks.fsRealpathSync.mockImplementation((filePath: string) => filePath === '/static/alias.html' ? '/static/embed/index.html' : filePath)
+    mocks.fsRealpathSync.mockImplementation((filePath: string) => norm(filePath) === '/static/alias.html' ? resolvedEmbed : filePath)
     expect((await runRequest({ path: '/alias.html', headers: { origin: undefined } })).status).toBe(403)
     mocks.fsStatSync.mockReturnValue({ isDirectory: () => false, mtime: new Date(), size: 9, dev: 0, ino: 0 })
-    mocks.fsRealpathSync.mockImplementation((filePath: string) => filePath === '/static/alias.html' ? '/static/embed/index.html' : filePath)
+    mocks.fsRealpathSync.mockImplementation((filePath: string) => norm(filePath) === '/static/alias.html' ? resolvedEmbed : filePath)
     expect((await runRequest({ path: '/alias.html', headers: { origin: undefined } })).status).toBe(403)
     expect((await runRequest({ path: '/index.html', headers: { origin: undefined } })).status).toBe(200)
     mocks.fsRealpathSync.mockImplementation(() => { throw new Error('Unavailable') })
@@ -800,7 +803,7 @@ describe('server index module', () => {
     expect(converted.body).toEqual(Buffer.from('converted'))
 
     await runRequest({ path: '/api/help', query: { doc: 'README.md' } })
-    expect(mocks.fsReadFile).toHaveBeenCalledWith('/help/README.md', 'utf-8')
+    expect(mocks.fsReadFile).toHaveBeenCalledWith(mocks.nodePath.resolve('/help', 'README.md'), 'utf-8')
 
     mocks.fsReaddir.mockResolvedValueOnce([
       { isFile: () => true, name: 'a.js' },
@@ -821,7 +824,7 @@ describe('server index module', () => {
     test.each(['README.md', '/README.md', 'nested/guide.png', '/nested/guide.png'])('serves a contained file: %s', async input => {
       mocks.fsReadFile.mockResolvedValueOnce(parameter === 'path' ? Buffer.from('asset') : 'document')
       const ctx = await runRequest({ path: '/api/help/file', query: { [parameter]: input } })
-      const target = mocks.nodePath.join('/help', input)
+      const target = mocks.nodePath.resolve(mocks.nodePath.join('/help', input))
       expect(ctx.status).toBe(200)
       if (parameter === 'path') {
         expect(mocks.fsReadFile).toHaveBeenCalledWith(target)
@@ -872,23 +875,25 @@ describe('server index module', () => {
 
   test('handles tmp files, user files, and recursive user directories', async () => {
     await runRequest({ method: 'POST', path: '/api/tmp-file', query: { name: 'a/b.txt', asBase64: 'true' }, body: Buffer.from('aGk=') })
-    expect(mocks.fsWriteFile).toHaveBeenCalledWith(expect.stringContaining('/yank-note-a_b.txt'), Buffer.from('hi'))
+    expect(mocks.fsWriteFile).toHaveBeenCalledWith(expect.stringMatching(/[/\\]yank-note-a_b\.txt$/), Buffer.from('hi'))
 
     await runRequest({ path: '/api/tmp-file', query: { name: 'a/b.txt' } })
-    expect(mocks.fsReadFile).toHaveBeenCalledWith(expect.stringContaining('/yank-note-a_b.txt'))
+    expect(mocks.fsReadFile).toHaveBeenCalledWith(expect.stringMatching(/[/\\]yank-note-a_b\.txt$/))
 
     await runRequest({ method: 'DELETE', path: '/api/tmp-file', query: { name: 'a/b.txt' } })
-    expect(mocks.fsUnlink).toHaveBeenCalledWith(expect.stringContaining('/yank-note-a_b.txt'))
+    expect(mocks.fsUnlink).toHaveBeenCalledWith(expect.stringMatching(/[/\\]yank-note-a_b\.txt$/))
 
+    const safeUserFile = mocks.nodePath.join('/user-data', 'safe.txt')
     await runRequest({ method: 'POST', path: '/api/user-file', query: { name: '../safe.txt' }, body: Buffer.from('content') })
-    expect(mocks.fsEnsureFile).toHaveBeenCalledWith('/user-data/safe.txt')
-    expect(mocks.fsWriteFile).toHaveBeenCalledWith('/user-data/safe.txt', 'content')
+    expect(mocks.fsEnsureFile).toHaveBeenCalledWith(safeUserFile)
+    expect(mocks.fsWriteFile).toHaveBeenCalledWith(safeUserFile, 'content')
 
     await runRequest({ method: 'DELETE', path: '/api/user-file', query: { name: 'safe.txt' } })
-    expect(mocks.fsUnlink).toHaveBeenCalledWith('/user-data/safe.txt')
+    expect(mocks.fsUnlink).toHaveBeenCalledWith(safeUserFile)
 
+    const rootUserDir = mocks.nodePath.join('/user-data', 'root')
     mocks.fsReaddir.mockImplementation(async (dir: string) => {
-      if (dir === '/user-data/root') {
+      if (dir === rootUserDir) {
         return [
           { isFile: () => true, isDirectory: () => false, name: 'a.md' },
           { isFile: () => false, isDirectory: () => true, name: 'docs' }
@@ -1055,7 +1060,7 @@ describe('server index module', () => {
       .mockResolvedValueOnce(Buffer.from('default css'))
       .mockResolvedValueOnce(Buffer.from('restored css'))
     const css = await runRequest({ path: '/custom-css' })
-    expect(mocks.fsWriteFile).toHaveBeenCalledWith('/themes/github.css', Buffer.from('default css'))
+    expect(mocks.fsWriteFile).toHaveBeenCalledWith(mocks.nodePath.join('/themes', 'github.css'), Buffer.from('default css'))
     expect(mocks.configSet).toHaveBeenCalledWith('custom-css', 'github.css')
     expect(css.body).toEqual(Buffer.from('restored css'))
 
@@ -1110,7 +1115,7 @@ describe('server index module', () => {
   test('serves help assets, settings bootstrap js, extension files, and proxy dispatchers', async () => {
     const helpAsset = await runRequest({ path: '/api/help', query: { path: 'guide.png' } })
     expect(helpAsset.type).toBe('image/png')
-    expect(mocks.fsReadFile).toHaveBeenCalledWith('/help/guide.png')
+    expect(mocks.fsReadFile).toHaveBeenCalledWith(mocks.nodePath.resolve('/help', 'guide.png'))
 
     mocks.configGetAll.mockReturnValueOnce({ theme: 'plain.css', 'api-token': 'secret' })
     const settingsJs = await runRequest({ path: '/api/settings/js' })
@@ -1123,7 +1128,7 @@ describe('server index module', () => {
 
     mocks.fsExistsSync.mockReturnValueOnce(true)
     const extensionFile = await runRequest({ path: '/extensions/foo/main.js' })
-    expect(mocks.fsReadFile).toHaveBeenCalledWith('/extensions/foo/main.js')
+    expect(mocks.fsReadFile).toHaveBeenCalledWith(mocks.nodePath.join('/extensions', '/foo/main.js'))
     expect(extensionFile.type).toBe('.js')
     expect(extensionFile.responseHeaders['Cache-Control']).toBe('no-store, no-cache, must-revalidate')
 
@@ -1146,7 +1151,7 @@ describe('server index module', () => {
       .mockReturnValueOnce(false)
       .mockReturnValueOnce(true)
     const themeFallback = await runRequest({ path: '/custom.css' })
-    expect(mocks.fsReadFile).toHaveBeenCalledWith('/themes/custom.css')
+    expect(mocks.fsReadFile).toHaveBeenCalledWith(mocks.nodePath.resolve('/themes', 'custom.css'))
     expect(themeFallback.body).toEqual(Buffer.from('disk-content'))
 
     mocks.fsExistsSync
@@ -1156,7 +1161,7 @@ describe('server index module', () => {
       .mockReturnValueOnce({ isDirectory: () => true, mtime: new Date('2026-05-02T00:00:00Z'), size: 0 })
       .mockReturnValueOnce({ isDirectory: () => false, mtime: new Date('2026-05-02T00:00:00Z'), size: 9 })
     const directoryIndex = await runRequest({ path: '/docs' })
-    expect(mocks.fsReadFile).toHaveBeenCalledWith('/static/docs/index.html')
+    expect(mocks.fsReadFile).toHaveBeenCalledWith(mocks.nodePath.resolve('/static', 'docs', 'index.html'))
     expect(directoryIndex.type).toBe('.html')
   })
 
